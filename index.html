@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jilly宇宙 · 演唱会档案</title>
+  <link rel="stylesheet" href="lib/stPageFlip.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="wrap">
     <header class="top">
-      <a href="index.html" aria-label="Jilly宇宙首页"><img class="logo" src="assets/logo.png" alt=""></a>
+      <a href="index.html" aria-label="Jilly宇宙首页"><img class="logo" src="assets/logo.png" alt="" width="492" height="420"></a>
       <span class="brand">Jilly宇宙</span>
       <nav class="nav" aria-label="栏目">
         <a href="index.html" aria-current="page" id="nav-archive">演唱会档案</a>
         <a href="universe.html" id="nav-universe">我的宇宙</a>
       </nav>
-      <span class="moon" aria-hidden="true"><i class="crescent"></i></span>
     </header>
 
     <section class="head">
@@ -27,8 +27,9 @@
 
     <div id="artist-content">
       <section class="stage" aria-label="可翻页的演唱会档案书">
-        <div class="book closed" id="book">
-          <div class="board"></div>
+        <div class="book-shell is-cover" id="book-shell">
+          <div class="book-board" aria-hidden="true"></div>
+          <div id="book"></div>
         </div>
       </section>
 
@@ -38,7 +39,40 @@
         <button type="button" class="btn primary" id="book-next">翻开书</button>
       </div>
       <div class="bar" aria-hidden="true"><i id="book-bar" style="width:0%"></i></div>
-      <p class="hint">点封面、点书页右半边，或按 → 翻页；点左半边或按 ← 往回翻 · 往下滑看每一场</p>
+      <p class="hint">拖页角或左右滑翻页 · 点目录可跳场 · 有纸页翻动质感（StPageFlip）</p>
+
+      <section class="tape-deck" id="tape-deck" aria-label="磁带柜和收音机">
+        <div class="radio" id="radio" tabindex="0" aria-label="收音机，可把磁带拖进来">
+          <div class="radio-face">
+            <div class="radio-speaker" aria-hidden="true"></div>
+            <div class="radio-screen">
+              <span class="radio-song" id="radio-song">还没放磁带</span>
+              <span class="radio-status" id="radio-status">点右边磁带柜选歌</span>
+            </div>
+            <div class="radio-slot" id="radio-slot">磁带入口 · 拖进来或点选</div>
+            <div class="radio-knobs" aria-hidden="true"><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="tape-actions">
+          <button type="button" class="btn primary" id="open-cabinet">打开磁带柜</button>
+          <p class="tape-blurb">黄子弘凡「除了快乐禁止入内」巡演歌单 · 交互先做好，音频待补不出声</p>
+        </div>
+      </section>
+
+      <div class="tape-cabinet" id="tape-cabinet" hidden aria-hidden="true" role="dialog" aria-label="磁带柜">
+        <div class="cabinet-panel">
+          <div class="cabinet-head">
+            <div>
+              <p class="kicker">CASSETTE CABINET</p>
+              <h2>磁带柜</h2>
+              <p class="sub">点一盘磁带，会放进旁边的收音机</p>
+            </div>
+            <button type="button" class="btn" id="close-cabinet">关掉</button>
+          </div>
+          <div class="tape-list" id="tape-list"></div>
+          <p class="tape-source" id="tape-source"></p>
+        </div>
+      </div>
 
       <section class="shows" id="shows" aria-label="每一场">
         <div class="shows-head">
@@ -52,12 +86,14 @@
     </div>
 
     <footer class="foot">
-      <span>Jilly宇宙 · 公开巡演行程样板，黄子弘凡和 TOP 登陆少年组合在同一本册子里 · <a href="credits.html">场馆图来源</a></span>
+      <span>Jilly宇宙 · 公开巡演行程样板，黄子弘凡和 TOP 登陆少年组合在同一本册子里 · <a href="credits.html">来源与许可</a></span>
       <a href="universe.html" id="foot-universe">去我的宇宙 →</a>
     </footer>
   </div>
+  <script src="lib/page-flip.browser.js"></script>
   <script src="data.js"></script>
   <script src="book.js"></script>
   <script src="archive.js"></script>
+  <script src="tape.js"></script>
 </body>
 </html>

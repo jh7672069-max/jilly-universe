@@ -31,7 +31,7 @@
   const field = (k, v) => '<div class="field"><span class="k">' + k + '</span><span class="v">' + esc(v) + '</span></div>';
 
   const huang = '<div class="artist-block" id="artist-huang">' +
-    '<div class="artist-block-head"><img class="artist-logo hzhf" src="assets/logo-hzhf.svg" alt="黄子弘凡 HZHF 标识"><div><h3>' + esc(main.name) + '</h3><p>「' + esc(tourTitle) + '」 · ' + shows.length + ' 场 · 公开巡演行程样板</p></div></div>' +
+    '<div class="artist-block-head"><div><h3>' + esc(main.name) + '</h3><p>「' + esc(tourTitle) + '」 · ' + shows.length + ' 场 · 公开巡演行程样板</p></div></div>' +
     shows.map(c =>
     '<article class="show-card" id="show-' + c.id + '">' +
       '<div class="show-side">' +
@@ -65,7 +65,7 @@
 
   const pending = J.artists.filter(a => a.placeholder || !(a.tours || []).length).map(a =>
     '<div class="artist-block pending-block" id="artist-top">' +
-      '<div class="artist-block-head"><img class="artist-logo top" src="assets/logo-top.svg" alt="TOP 登陆少年组合团标识"><div><h3>' + esc(a.name) + '</h3><p class="empty-tag">待补</p></div></div>' +
+      '<div class="artist-block-head"><div><h3>' + esc(a.name) + '</h3><p class="empty-tag">待补</p></div></div>' +
       '<article class="show-card pending-card">' +
         '<div class="show-side">' +
           '<span class="show-no">待补</span>' +
