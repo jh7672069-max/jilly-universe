@@ -255,7 +255,9 @@
 
   // ---------- 拖动 ----------
   let downX = 0, downY = 0, downTarget = null;
-  let dragging = false, lx = 0, ly = 0, vx = 0, vy = 0, auto = true, moved = false;
+  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let dragging = false, lx = 0, ly = 0, vx = 0, vy = 0, auto = !reducedMotion, moved = false;
+  let lastMove = 0;
   mount.addEventListener("pointerdown", e => {
     if (e.target.closest(".card")) return;
     dragging = true; auto = false; moved = false; lx = e.clientX; ly = e.clientY; downX = e.clientX; downY = e.clientY; downTarget = e.target;
@@ -266,9 +268,14 @@
     const dx = e.clientX - lx, dy = e.clientY - ly;
     lx = e.clientX; ly = e.clientY;
     if (Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY) > 6) moved = true;
-    vx = dx * 0.006; vy = dy * 0.006;
-    root.rotation.y += vx;
-    root.rotation.x = Math.max(-1.1, Math.min(1.1, root.rotation.x + vy));
+    const now = performance.now();
+    const dt = Math.max(8, now - (lastMove || now));
+    lastMove = now;
+    const k = Math.min(1.6, 16 / dt);
+    vx = vx * 0.35 + dx * 0.0065 * k * 0.65;
+    vy = vy * 0.35 + dy * 0.0065 * k * 0.65;
+    root.rotation.y += dx * 0.0065;
+    root.rotation.x = Math.max(-1.1, Math.min(1.1, root.rotation.x + dy * 0.0065));
   });
   const raycaster = new THREE.Raycaster();
   const pickables = [];
@@ -285,19 +292,25 @@
     }
     return null;
   }
+  function goCity(href) {
+    if (reducedMotion) { location.href = href; return; }
+    document.body.classList.add("leaving");
+    setTimeout(() => { location.href = href; }, 260);
+  }
   const endDrag = (e) => {
     if (!dragging) return;
     dragging = false;
     if (!moved && e && e.type === "pointerup" && downTarget && downTarget.closest && downTarget.closest(".city-label")) {
-      location.href = downTarget.closest(".city-label").href;
+      goCity(downTarget.closest(".city-label").href);
       return;
     }
     if (!moved && e && e.type === "pointerup") {
       const city = pickCity(e);
-      if (city) { location.href = J.cityHref(A, city); return; }
+      if (city) { goCity(J.cityHref(A, city)); return; }
     }
+    if (performance.now() - lastMove > 80) { vx = 0; vy = 0; }
     if (tip) tip.textContent = moved ? "转起来啦 · 再拖还可以换角度" : "按住拖动星球旋转";
-    setTimeout(() => { auto = true; }, 2500);
+    setTimeout(() => { if (!reducedMotion) auto = true; }, 2500);
   };
   mount.addEventListener("pointerup", endDrag);
   mount.addEventListener("pointercancel", endDrag);
@@ -331,6 +344,14 @@
     });
   }
 
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest("a.city-item, a.city-label");
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (a.classList.contains("city-label") && moved) return;
+    e.preventDefault();
+    goCity(a.href);
+  });
+
   window.__jillyPlanet = {
     getRotation: () => ({ x: root.rotation.x, y: root.rotation.y }),
     setAuto: v => { auto = v; },
@@ -345,7 +366,9 @@
       else {
         root.rotation.y += vx;
         root.rotation.x = Math.max(-1.1, Math.min(1.1, root.rotation.x + vy));
-        vx *= 0.94; vy *= 0.94;
+        vx *= reducedMotion ? 0.8 : 0.945; vy *= reducedMotion ? 0.8 : 0.945;
+        if (Math.abs(vx) < 0.00005) vx = 0;
+        if (Math.abs(vy) < 0.00005) vy = 0;
       }
     }
     clouds.forEach((c, i) => { c.position.x += Math.sin(Date.now() / 3000 + i) * 0.0006; });

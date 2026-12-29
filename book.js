@@ -19,6 +19,11 @@
   const pad = n => String(n).padStart(2, "0");
   const field = (k, v) => '<div class="field"><span class="k">' + k + '</span><span class="v">' + v + '</span></div>';
   const blank = (k, tall) => '<div class="field blank' + (tall ? ' tall' : '') + '"><span class="k">' + k + '</span><span class="v">留空，之后自己填</span></div>';
+  const logoPair = '<span class="logo-pair" aria-label="黄子弘凡 HZHF 标识和 TOP 登陆少年组合团标识">' +
+    '<img class="artist-logo hzhf" src="assets/logo-hzhf.svg" alt="黄子弘凡 HZHF 标识">' +
+    '<img class="artist-logo top" src="assets/logo-top.svg" alt="TOP 登陆少年组合团标识">' +
+    '</span>';
+
   const num = (side, t) => '<span class="pg-num">' + t + '</span>';
 
   function toc(cur) {
@@ -50,6 +55,7 @@
         '<div class="cover-kicker">JILLY UNIVERSE</div>' +
         '<div class="cover-title">Jilly宇宙</div>' +
         '<div class="cover-sub">演唱会档案</div>' +
+        '<div class="cover-logos">' + logoPair + '</div>' +
         '<div class="cover-tour">' + tour.artist + '「' + tour.title + '」<br>' + otherNames + ' · 待补<br>同一本册子 · 公开行程样板</div>' +
         '<div class="cover-open">点这里翻开 →</div>' +
       '</div>' +
@@ -77,10 +83,10 @@
 
   const artistCards = artists.map(a => {
     if (a.placeholder || !(a.tours || []).length) {
-      return '<div class="artist-in-book pending"><b>' + a.name + '</b><span>演出记录待补</span><small>场次、日期、城市之后自己补，这里不预填</small></div>';
+      return '<div class="artist-in-book pending"><img class="artist-logo top" src="assets/logo-top.svg" alt="TOP 登陆少年组合团标识"><div><b>' + a.name + '</b><span>演出记录待补</span><small>场次、日期、城市之后自己补，这里不预填</small></div></div>';
     }
     const cs = J.concerts(a);
-    return '<div class="artist-in-book"><b>' + a.name + '</b><span>「' + ((a.tours[0] || {}).title || "") + '」 · ' + cs.length + ' 场 · ' + J.cities(a).length + ' 城</span><small>公开巡演行程样板，不代表每一场都去过</small></div>';
+    return '<div class="artist-in-book"><img class="artist-logo hzhf" src="assets/logo-hzhf.svg" alt="黄子弘凡 HZHF 标识"><div><b>' + a.name + '</b><span>「' + ((a.tours[0] || {}).title || "") + '」 · ' + cs.length + ' 场 · ' + J.cities(a).length + ' 城</span><small>公开巡演行程样板，不代表每一场都去过</small></div></div>';
   }).join("");
 
   const introFront =
@@ -131,7 +137,7 @@
     '<div class="pg top-page">' +
       '<div class="pg-top"><span>TO BE FILLED</span><span>LIVE ARCHIVE</span></div>' +
       '<div class="end-card">' +
-        '<img src="assets/logo.png" alt="">' +
+        '<img class="artist-logo top big" src="assets/logo-top.svg" alt="TOP 登陆少年组合团标识">' +
         '<h2>' + otherNames + '</h2>' +
         '<p class="empty-tag">待补</p>' +
         '<p>这一页留给' + otherNames + '。场次、日期、城市和场馆之后自己补，现在不预填。</p>' +
@@ -194,9 +200,17 @@
     book.dataset.flipped = String(flipped);
   }
 
+  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const TURN_MS = reducedMotion ? 0 : 640;
+  let queued = null;
+
   function go(target) {
     target = Math.max(0, Math.min(MAX - 1, target));
-    if (busy || target === flipped) return;
+    if (busy) {
+      queued = target;
+      return;
+    }
+    if (target === flipped) return;
     busy = true;
     const forward = target > flipped;
     const moving = forward ? (flipped === 0 ? cover : sheets[flipped - 1]) : (target === 0 ? cover : sheets[target - 1]);
@@ -205,11 +219,18 @@
     book.classList.toggle("closed", flipped === 0);
     cover.style.transform = flipped >= 1 ? "rotateY(-180deg)" : "rotateY(0deg)";
     sheets.forEach((el, i) => { el.style.transform = flipped >= i + 2 ? "rotateY(-180deg)" : "rotateY(0deg)"; });
-    setTimeout(() => {
+    const finish = () => {
       busy = false;
       if (moving) moving.classList.remove("turning");
       layout();
-    }, 880);
+      if (queued != null) {
+        const next = queued;
+        queued = null;
+        go(next);
+      }
+    };
+    if (TURN_MS === 0) finish();
+    else setTimeout(finish, TURN_MS);
     progressEl.textContent = labelOf() + " ｜ " + flipped + " / " + (MAX - 1);
     bar.style.width = (flipped / (MAX - 1) * 100) + "%";
     book.dataset.flipped = String(flipped);
