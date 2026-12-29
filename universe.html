@@ -12,40 +12,42 @@
       <a href="index.html" aria-label="Jilly宇宙首页"><img class="logo" src="assets/logo.png" alt=""></a>
       <span class="brand">Jilly宇宙</span>
       <nav class="nav" aria-label="栏目">
-        <a href="index.html">演唱会档案</a>
-        <a href="universe.html" aria-current="page">我的宇宙</a>
+        <a href="index.html" id="nav-archive">演唱会档案</a>
+        <a href="universe.html" aria-current="page" id="nav-universe">我的宇宙</a>
       </nav>
       <span class="moon" aria-hidden="true"><i class="crescent"></i></span>
     </header>
 
+    <nav class="artist-tabs" id="artist-tabs" aria-label="按艺人分开"></nav>
+
     <section class="universe">
       <div class="planet-shell" id="planet-mount" aria-label="可拖动旋转的卡通小星球">
         <div class="labels" id="labels"></div>
-        <div class="planet-tip" id="planet-tip">按住拖动星球旋转</div>
+        <div class="planet-tip" id="planet-tip">按住拖动星球旋转 · 点城市名进入城市页</div>
       </div>
 
       <aside class="card welcome">
         <p class="small">来自小星球的邀请</p>
         <h2>我的宇宙</h2>
-        <p>黄子弘凡「除了快乐禁止入内」巡演的 18 座城市，都住在这颗小星球上啦。</p>
+        <p id="u-desc"></p>
         <div class="rows">
-          <div><span>场次</span><b id="u-shows">33</b></div>
-          <div><span>城市</span><b id="u-cities">18</b></div>
-          <div><span>巡演</span><b>1</b></div>
+          <div><span>场次</span><b id="u-shows">—</b></div>
+          <div><span>城市</span><b id="u-cities">—</b></div>
+          <div><span>巡演</span><b id="u-tours">—</b></div>
         </div>
-        <p class="small">公开巡演行程样板 · 拖动星球可以换个角度逛</p>
-        <a class="btn primary" href="index.html">回到演唱会档案</a>
+        <p class="small" id="u-note">点城市名或右边列表，进入城市页</p>
+        <a class="btn primary" href="index.html" id="u-back">回到演唱会档案</a>
       </aside>
 
       <aside class="card list">
-        <h3>巡演城市 <span id="city-count">18 城</span></h3>
+        <h3>巡演城市 <span id="city-count"></span></h3>
         <div class="city-list" id="city-list"></div>
       </aside>
     </section>
 
     <footer class="foot">
-      <span>Jilly宇宙 · 拖动星球换个角度看城市小屋和舞台</span>
-      <a href="index.html">← 翻档案书</a>
+      <span>Jilly宇宙 · 拖动星球换个角度看城市小屋和舞台，点城市进入城市页</span>
+      <a href="index.html" id="foot-archive">← 翻档案书</a>
     </footer>
   </div>
   <script src="lib/three.min.js"></script>

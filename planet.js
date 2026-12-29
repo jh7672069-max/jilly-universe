@@ -4,7 +4,9 @@
   const labelsEl = document.getElementById("labels");
   const tip = document.getElementById("planet-tip");
   const listEl = document.getElementById("city-list");
-  const tour = window.JILLY_TOUR || { concerts: [] };
+  const J = window.JILLY;
+  const A = J.artist();
+  const tour = { concerts: J.concerts(A), showCount: J.concerts(A).length, cityCount: J.cities(A).length };
   if (!mount || !window.THREE) { if (tip) tip.textContent = "星球引擎未加载"; return; }
   const THREE = window.THREE;
 
@@ -189,6 +191,7 @@
     pin.position.set(0.0, 0.02, 0.2);
     plot.add(pin);
     plot.rotation.y = (i * 1.7) % (Math.PI * 2);
+    plot.userData.city = c.city;
     place(plot, dir, 0);
 
     // 标签锚点
@@ -197,8 +200,10 @@
     plot.add(anchor);
     c.anchor = anchor;
 
-    const label = document.createElement("div");
+    const label = document.createElement("a");
     label.className = "city-label";
+    label.href = J.cityHref(A, c.city);
+    label.title = "进入" + c.city + "城市页";
     label.textContent = c.city;
     labelsEl.appendChild(label);
     c.label = label;
@@ -249,24 +254,48 @@
   window.addEventListener("resize", resize);
 
   // ---------- 拖动 ----------
+  let downX = 0, downY = 0, downTarget = null;
   let dragging = false, lx = 0, ly = 0, vx = 0, vy = 0, auto = true, moved = false;
   mount.addEventListener("pointerdown", e => {
     if (e.target.closest(".card")) return;
-    dragging = true; auto = false; moved = false; lx = e.clientX; ly = e.clientY;
+    dragging = true; auto = false; moved = false; lx = e.clientX; ly = e.clientY; downX = e.clientX; downY = e.clientY; downTarget = e.target;
     mount.setPointerCapture(e.pointerId);
   });
   mount.addEventListener("pointermove", e => {
     if (!dragging) return;
     const dx = e.clientX - lx, dy = e.clientY - ly;
     lx = e.clientX; ly = e.clientY;
-    if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
+    if (Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY) > 6) moved = true;
     vx = dx * 0.006; vy = dy * 0.006;
     root.rotation.y += vx;
     root.rotation.x = Math.max(-1.1, Math.min(1.1, root.rotation.x + vy));
   });
-  const endDrag = () => {
+  const raycaster = new THREE.Raycaster();
+  const pickables = [];
+  root.traverse(o => { if (o.userData && o.userData.city) pickables.push(o); });
+  function pickCity(e) {
+    const rect = renderer.domElement.getBoundingClientRect();
+    const ndc = new THREE.Vector2(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1);
+    raycaster.setFromCamera(ndc, camera);
+    const hits = raycaster.intersectObjects(pickables, true);
+    for (const h of hits) {
+      let o = h.object;
+      while (o && !(o.userData && o.userData.city)) o = o.parent;
+      if (o) return o.userData.city;
+    }
+    return null;
+  }
+  const endDrag = (e) => {
     if (!dragging) return;
     dragging = false;
+    if (!moved && e && e.type === "pointerup" && downTarget && downTarget.closest && downTarget.closest(".city-label")) {
+      location.href = downTarget.closest(".city-label").href;
+      return;
+    }
+    if (!moved && e && e.type === "pointerup") {
+      const city = pickCity(e);
+      if (city) { location.href = J.cityHref(A, city); return; }
+    }
     if (tip) tip.textContent = moved ? "转起来啦 · 再拖还可以换角度" : "按住拖动星球旋转";
     setTimeout(() => { auto = true; }, 2500);
   };
@@ -275,9 +304,9 @@
 
   // 城市列表
   if (listEl) {
-    listEl.innerHTML = cities.map((c, i) =>
-      '<div class="city-item" data-i="' + i + '"><span class="n">' + (i + 1) + '</span><span>' + c.city + '</span><span class="c">' + c.n + ' 场</span></div>'
-    ).join("");
+    listEl.innerHTML = cities.length ? cities.map((c, i) =>
+      '<a class="city-item" data-i="' + i + '" href="' + J.cityHref(A, c.city) + '"><span class="n">' + (i + 1) + '</span><span>' + c.city + '</span><span class="c">' + c.n + ' 场 ›</span></a>'
+    ).join("") : '<p class="small">城市待补</p>';
     document.getElementById("city-count").textContent = cities.length + " 城";
   }
   if (tour.showCount) { document.getElementById("u-shows").textContent = tour.showCount; }
@@ -298,6 +327,7 @@
       c.label.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) translate(-50%, -140%)";
       const vis = facing > 0.25 && p.z < 1;
       c.label.style.opacity = vis ? String(Math.min(1, (facing - 0.25) / 0.2)) : "0";
+      c.label.style.pointerEvents = vis ? "auto" : "none";
     });
   }
 
@@ -324,4 +354,32 @@
     renderer.render(scene, camera);
   }
   tick();
+
+
+  // 艺人切换与文案
+  (function () {
+    const esc = J.esc;
+    document.getElementById("nav-archive").href = J.artistHref("index.html", A);
+    document.getElementById("nav-universe").href = J.artistHref("universe.html", A);
+    document.getElementById("u-back").href = J.artistHref("index.html", A);
+    document.getElementById("foot-archive").href = J.artistHref("index.html", A);
+    document.getElementById("artist-tabs").innerHTML =
+      '<span class="artist-label">艺人</span>' +
+      J.artists.map(a =>
+        '<a class="artist-tab' + (a.id === A.id ? ' on' : '') + '" href="' + J.artistHref("universe.html", a) + '">' + esc(a.name) +
+        (a.placeholder ? '<small>待补</small>' : '<small>' + J.cities(a).length + ' 城</small>') + '</a>'
+      ).join("");
+    const desc = document.getElementById("u-desc");
+    if (A.placeholder) {
+      desc.textContent = A.name + "的演出城市待补。之后补上场次，城市就会出现在这颗小星球上。";
+      document.getElementById("u-shows").textContent = "—";
+      document.getElementById("u-cities").textContent = "—";
+      document.getElementById("u-tours").textContent = "—";
+      document.getElementById("city-count").textContent = "待补";
+    } else {
+      const t = (A.tours[0] || {}).title || "";
+      desc.textContent = A.name + "「" + t + "」巡演的 " + tour.cityCount + " 座城市，都住在这颗小星球上啦。";
+      document.getElementById("u-tours").textContent = A.tours.length;
+    }
+  })();
 })();

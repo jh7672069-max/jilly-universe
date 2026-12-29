@@ -1,6 +1,8 @@
 /* Jilly宇宙 v3 · 书本翻页（封面 + 左右对开） */
 (function () {
-  const tour = window.JILLY_TOUR;
+  const A = window.JILLY.artist();
+  if (A.placeholder) return;
+  const tour = { artist: A.name, title: (A.tours[0] || {}).title || "", concerts: window.JILLY.concerts(A), showCount: window.JILLY.concerts(A).length, cityCount: window.JILLY.cities(A).length };
   const book = document.getElementById("book");
   if (!tour || !book) return;
   const progressEl = document.getElementById("book-progress");

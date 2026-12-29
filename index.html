@@ -12,43 +12,66 @@
       <a href="index.html" aria-label="Jilly宇宙首页"><img class="logo" src="assets/logo.png" alt=""></a>
       <span class="brand">Jilly宇宙</span>
       <nav class="nav" aria-label="栏目">
-        <a href="index.html" aria-current="page">演唱会档案</a>
-        <a href="universe.html">我的宇宙</a>
+        <a href="index.html" aria-current="page" id="nav-archive">演唱会档案</a>
+        <a href="universe.html" id="nav-universe">我的宇宙</a>
       </nav>
       <span class="moon" aria-hidden="true"><i class="crescent"></i></span>
     </header>
 
+    <nav class="artist-tabs" id="artist-tabs" aria-label="按艺人分开"></nav>
+
     <section class="head">
       <p class="kicker">JILLY UNIVERSE · LIVE ARCHIVE</p>
       <h1>演唱会档案</h1>
-      <p class="sub">黄子弘凡「除了快乐禁止入内」巡回演唱会 · 公开巡演行程样板</p>
-      <div class="chips">
-        <span class="chip"><b id="c-shows">33</b><span>场次</span></span>
-        <span class="chip"><b id="c-cities">18</b><span>城市</span></span>
-        <span class="chip"><b>1</b><span>巡演</span></span>
-      </div>
+      <p class="sub" id="head-sub"></p>
+      <div class="chips" id="head-chips"></div>
     </section>
 
-    <section class="stage" aria-label="可翻页的演唱会档案书">
-      <div class="book closed" id="book">
-        <div class="board"></div>
-      </div>
-    </section>
+    <div id="artist-content">
+      <section class="stage" aria-label="可翻页的演唱会档案书">
+        <div class="book closed" id="book">
+          <div class="board"></div>
+        </div>
+      </section>
 
-    <div class="controls">
-      <button type="button" class="btn" id="book-prev">上一页</button>
-      <span class="progress" id="book-progress">封面</span>
-      <button type="button" class="btn primary" id="book-next">翻开书</button>
+      <div class="controls">
+        <button type="button" class="btn" id="book-prev">上一页</button>
+        <span class="progress" id="book-progress">封面</span>
+        <button type="button" class="btn primary" id="book-next">翻开书</button>
+      </div>
+      <div class="bar" aria-hidden="true"><i id="book-bar" style="width:0%"></i></div>
+      <p class="hint">点封面、点书页右半边，或按 → 翻页；点左半边或按 ← 往回翻 · 往下滑看每一场</p>
+
+      <section class="shows" id="shows" aria-label="每一场">
+        <div class="shows-head">
+          <p class="kicker">EVERY SHOW</p>
+          <h2>每一场</h2>
+          <p class="sub" id="shows-sub"></p>
+          <div class="show-jump" id="show-jump"></div>
+        </div>
+        <div id="show-list"></div>
+      </section>
     </div>
-    <div class="bar" aria-hidden="true"><i id="book-bar" style="width:0%"></i></div>
-    <p class="hint">点封面、点书页右半边，或按 → 翻页；点左半边或按 ← 往回翻</p>
+
+    <section class="empty-artist" id="empty-artist" hidden>
+      <img src="assets/logo.png" alt="">
+      <h2 id="empty-name"></h2>
+      <p class="empty-tag">演出记录待补</p>
+      <p>这里留给这位艺人的演出档案。场次、日期、城市和微博链接之后自己补，现在还是空位。</p>
+      <div class="slot-grid">
+        <div class="slot"><b>场次</b><span>待补</span></div>
+        <div class="slot"><b>日期 · 城市 · 场馆</b><span>待补</span></div>
+        <div class="slot"><b>微博链接</b><span>微博链接待补</span></div>
+      </div>
+    </section>
 
     <footer class="foot">
       <span>Jilly宇宙 · 公开巡演行程样板，座位、小记和观后感留空，之后自己补</span>
-      <a href="universe.html">去我的宇宙 →</a>
+      <a href="universe.html" id="foot-universe">去我的宇宙 →</a>
     </footer>
   </div>
   <script src="data.js"></script>
   <script src="book.js"></script>
+  <script src="archive.js"></script>
 </body>
 </html>
