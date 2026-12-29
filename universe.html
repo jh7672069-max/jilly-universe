@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jilly宇宙 · 我的宇宙</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a href="index.html" aria-label="Jilly宇宙首页"><img class="logo" src="assets/logo.png" alt=""></a>
+      <span class="brand">Jilly宇宙</span>
+      <nav class="nav" aria-label="栏目">
+        <a href="index.html">演唱会档案</a>
+        <a href="universe.html" aria-current="page">我的宇宙</a>
+      </nav>
+      <span class="moon" aria-hidden="true"><i class="crescent"></i></span>
+    </header>
+
+    <section class="universe">
+      <div class="planet-shell" id="planet-mount" aria-label="可拖动旋转的卡通小星球">
+        <div class="labels" id="labels"></div>
+        <div class="planet-tip" id="planet-tip">按住拖动星球旋转</div>
+      </div>
+
+      <aside class="card welcome">
+        <p class="small">来自小星球的邀请</p>
+        <h2>我的宇宙</h2>
+        <p>黄子弘凡「除了快乐禁止入内」巡演的 18 座城市，都住在这颗小星球上啦。</p>
+        <div class="rows">
+          <div><span>场次</span><b id="u-shows">33</b></div>
+          <div><span>城市</span><b id="u-cities">18</b></div>
+          <div><span>巡演</span><b>1</b></div>
+        </div>
+        <p class="small">公开巡演行程样板 · 拖动星球可以换个角度逛</p>
+        <a class="btn primary" href="index.html">回到演唱会档案</a>
+      </aside>
+
+      <aside class="card list">
+        <h3>巡演城市 <span id="city-count">18 城</span></h3>
+        <div class="city-list" id="city-list"></div>
+      </aside>
+    </section>
+
+    <footer class="foot">
+      <span>Jilly宇宙 · 拖动星球换个角度看城市小屋和舞台</span>
+      <a href="index.html">← 翻档案书</a>
+    </footer>
+  </div>
+  <script src="lib/three.min.js"></script>
+  <script src="data.js"></script>
+  <script src="planet.js"></script>
+</body>
+</html>
