@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 64" role="img" aria-label="黄子弘凡 HZHF 椭圆标识，黄蓝像素重绘">
+  <ellipse cx="44" cy="32" rx="40" ry="28" fill="#1d4fc4"/>
+  <ellipse cx="44" cy="32" rx="34" ry="22" fill="#2f66d6"/>
+  <ellipse cx="44" cy="32" rx="34" ry="22" fill="none" stroke="#ffd84d" stroke-width="3"/>
+  <g fill="#ffd84d" shape-rendering="crispEdges" font-family="Press Start 2P, monospace">
+    <text x="44" y="39" text-anchor="middle" font-size="16" font-family="Press Start 2P, monospace" fill="#ffd84d">HZHF</text>
+  </g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" role="img" aria-label="TOP 登陆少年组合团标识，按原轮廓黄蓝重绘">
+  <rect x="4" y="4" width="152" height="132" rx="24" fill="#fff6cc" stroke="#1d4fc4" stroke-width="6"/>
+  <g fill="#1d4fc4">
+    <polygon points="14,26 96,26 108,46 70,46 46,46 22,40"/>
+    <polygon points="42,46 64,46 64,90 46,114 42,114"/>
+    <polygon points="120,24 138,24 138,118 120,118"/>
+    <polygon points="74,100 138,100 138,118 52,118 66,104"/>
+    <rect x="76" y="62" width="22" height="22"/>
+  </g>
+  <rect x="82" y="68" width="10" height="10" fill="#ffd84d"/>
+</svg>
