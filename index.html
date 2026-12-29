@@ -41,35 +41,64 @@
       <div class="bar" aria-hidden="true"><i id="book-bar" style="width:0%"></i></div>
       <p class="hint">拖页角或左右滑翻页 · 点目录可跳场 · 有纸页翻动质感（StPageFlip）</p>
 
-      <section class="tape-deck" id="tape-deck" aria-label="磁带柜和收音机">
-        <div class="radio" id="radio" tabindex="0" aria-label="收音机，可把磁带拖进来">
-          <div class="radio-face">
-            <div class="radio-speaker" aria-hidden="true"></div>
-            <div class="radio-screen">
-              <span class="radio-song" id="radio-song">还没放磁带</span>
-              <span class="radio-status" id="radio-status">点右边磁带柜选歌</span>
-            </div>
-            <div class="radio-slot" id="radio-slot">磁带入口 · 拖进来或点选</div>
-            <div class="radio-knobs" aria-hidden="true"><i></i><i></i></div>
+      <section class="tape-deck" id="tape-deck" aria-label="3D 磁带收音机与磁带柜">
+        <div class="radio-stage-card" id="radio-stage-card">
+          <div class="radio-3d-mount" id="radio-3d-mount" aria-label="3D 立体磁带收音机，可轻微拖动观赏或直接点击机身机械按键"></div>
+          <div class="radio-mech-bar" role="group" aria-label="收音机实体机械按键">
+            <button type="button" class="mech-key" id="btn-prev" data-key="prev" title="上一首" aria-label="上一首">
+              <span class="mk-icon">⏮</span><span class="mk-txt">上一首</span>
+            </button>
+            <button type="button" class="mech-key key-play" id="btn-play" data-key="play" title="播放" aria-label="播放">
+              <span class="mk-icon">▶</span><span class="mk-txt">播放</span>
+            </button>
+            <button type="button" class="mech-key key-pause" id="btn-pause" data-key="pause" title="暂停" aria-label="暂停">
+              <span class="mk-icon">⏸</span><span class="mk-txt">暂停</span>
+            </button>
+            <button type="button" class="mech-key" id="btn-next" data-key="next" title="下一首" aria-label="下一首">
+              <span class="mk-icon">⏭</span><span class="mk-txt">下一首</span>
+            </button>
+            <button type="button" class="mech-key key-eject" id="btn-eject" data-key="eject" title="开仓 / 磁带柜" aria-label="打开磁带柜">
+              <span class="mk-icon">⏏</span><span class="mk-txt">磁带柜</span>
+            </button>
           </div>
         </div>
-        <div class="tape-actions">
-          <button type="button" class="btn primary" id="open-cabinet">打开磁带柜</button>
-          <p class="tape-blurb">黄子弘凡「除了快乐禁止入内」巡演歌单 · 交互先做好，音频待补不出声</p>
-        </div>
+
+        <button type="button" class="cabinet-door-card" id="open-cabinet" aria-label="打开 3D 立体磁带柜，选择黄子弘凡巡演磁带">
+          <div class="cabinet-mini-wood" aria-hidden="true">
+            <div class="mini-shelf">
+              <span class="mini-spine sp-pink">01 除了快乐禁止入内</span>
+              <span class="mini-spine sp-lav">02 Miracle</span>
+              <span class="mini-spine sp-yel">03 与世界和解</span>
+            </div>
+            <div class="mini-shelf">
+              <span class="mini-spine sp-blue">07 歌行四方</span>
+              <span class="mini-spine sp-pink">12 称为</span>
+              <span class="mini-spine sp-lav">15 Waking Now</span>
+            </div>
+            <div class="mini-shelf">
+              <span class="mini-spine sp-yel">22 成为你想成为的大人</span>
+              <span class="mini-spine sp-blue">25 歌谣</span>
+              <span class="mini-spine sp-pink">26 送别</span>
+            </div>
+          </div>
+          <span class="cabinet-door-cta">打开磁带柜 · 26 盘</span>
+          <span class="cabinet-door-sub">「除了快乐禁止入内」巡演磁带</span>
+        </button>
       </section>
 
-      <div class="tape-cabinet" id="tape-cabinet" hidden aria-hidden="true" role="dialog" aria-label="磁带柜">
+      <div class="tape-cabinet" id="tape-cabinet" hidden aria-hidden="true" role="dialog" aria-label="立体磁带柜">
         <div class="cabinet-panel">
           <div class="cabinet-head">
             <div>
-              <p class="kicker">CASSETTE CABINET</p>
-              <h2>磁带柜</h2>
-              <p class="sub">点一盘磁带，会放进旁边的收音机</p>
+              <p class="kicker">CASSETTE CABINET · 26 TAPES</p>
+              <h2>巡演磁带柜</h2>
+              <p class="sub">点选任意一盘立体磁带，自动开仓放入收音机</p>
             </div>
-            <button type="button" class="btn" id="close-cabinet">关掉</button>
+            <button type="button" class="btn" id="close-cabinet">合上柜门</button>
           </div>
-          <div class="tape-list" id="tape-list"></div>
+          <div class="cabinet-wood-frame">
+            <div class="tape-rack" id="tape-list"></div>
+          </div>
           <p class="tape-source" id="tape-source"></p>
         </div>
       </div>
@@ -90,6 +119,7 @@
       <a href="universe.html" id="foot-universe">去我的宇宙 →</a>
     </footer>
   </div>
+  <script src="lib/three.min.js"></script>
   <script src="lib/page-flip.browser.js"></script>
   <script src="data.js"></script>
   <script src="book.js"></script>

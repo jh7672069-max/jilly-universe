@@ -28,18 +28,18 @@
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   mount.appendChild(renderer.domElement);
 
-  scene.add(new THREE.AmbientLight(0xffffff, 0.78));
-  const sun = new THREE.DirectionalLight(0xfff4cc, 0.75); sun.position.set(4, 6, 5); scene.add(sun);
-  const fill = new THREE.DirectionalLight(0x9cc8f5, 0.35); fill.position.set(-5, -2, -3); scene.add(fill);
+  scene.add(new THREE.AmbientLight(0xfffaf0, 0.84));
+  const sun = new THREE.DirectionalLight(0xfff3cc, 0.78); sun.position.set(4, 6, 5); scene.add(sun);
+  const fill = new THREE.DirectionalLight(0xf6d5e6, 0.38); fill.position.set(-5, -2, -3); scene.add(fill);
 
   const root = new THREE.Group();
   scene.add(root);
 
   const M = (color, opts) => new THREE.MeshLambertMaterial(Object.assign({ color }, opts || {}));
   const C = {
-    grass: 0xa9dcf2, grassDark: 0x86c6e8, sand: 0xffe7a0,
-    blue: 0x1d4fc4, yellow: 0xffd84d, yellowDeep: 0xf2bf2a,
-    cream: 0xfff6dc, white: 0xffffff, wood: 0xd9a066, leaf: 0x7cc4ee, leafDeep: 0x4f9fdc
+    grass: 0xc8e0f5, grassDark: 0xb1d1ee, sand: 0xfff0b8,
+    blue: 0x7a96c4, yellow: 0xffe38f, yellowDeep: 0xf4ce70, pink: 0xf4b8ce, lavender: 0xcab8f2,
+    cream: 0xfffaf0, white: 0xffffff, wood: 0xe0b384, leaf: 0xa9c9ec, leafDeep: 0x86afd9
   };
 
   // 星球本体：浅蓝草地 + 黄色小陆地
@@ -175,11 +175,11 @@
       const l = lamp(); l.position.set(0.2, 0.02, 0.1); plot.add(l);
     } else if (kind === 1) {
       const h = house(C.yellow, C.cream); h.position.set(-0.05, 0.02, -0.02); h.rotation.y = 0.3; plot.add(h);
-      const h2 = house(C.blue, C.yellow); h2.scale.setScalar(0.75); h2.position.set(0.14, 0.02, 0.06); h2.rotation.y = -0.4; plot.add(h2);
+      const h2 = house(C.lavender, C.yellow); h2.scale.setScalar(0.75); h2.position.set(0.14, 0.02, 0.06); h2.rotation.y = -0.4; plot.add(h2);
       const t = roundTree(); t.position.set(-0.19, 0.02, 0.1); plot.add(t);
     } else {
       const t = tent(); t.position.set(0, 0.02, -0.03); plot.add(t);
-      const h = house(C.blue, C.cream); h.scale.setScalar(0.8); h.position.set(-0.16, 0.02, 0.08); plot.add(h);
+      const h = house(C.lavender, C.cream); h.scale.setScalar(0.8); h.position.set(-0.16, 0.02, 0.08); plot.add(h);
       const tr = tree(); tr.position.set(0.18, 0.02, 0.06); plot.add(tr);
     }
     // 小城市点：细杆 + 小黄点
@@ -239,7 +239,7 @@
   const sp = [];
   for (let i = 0; i < 70; i++) sp.push((Math.random() - .5) * 14, (Math.random() - .5) * 9, -3 - Math.random() * 4);
   starGeo.setAttribute("position", new THREE.Float32BufferAttribute(sp, 3));
-  scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xfff6cc, size: 0.06 })));
+  scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xffe9b5, size: 0.065 })));
 
   // 初始角度：让第一座城市在正面偏上
   root.rotation.x = 0.25;
