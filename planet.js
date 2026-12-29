@@ -5,7 +5,7 @@
   const tip = document.getElementById("planet-tip");
   const listEl = document.getElementById("city-list");
   const J = window.JILLY;
-  const A = J.artist();
+  const A = (J.artists || []).find(a => !a.placeholder) || J.artist();
   const tour = { concerts: J.concerts(A), showCount: J.concerts(A).length, cityCount: J.cities(A).length };
   if (!mount || !window.THREE) { if (tip) tip.textContent = "星球引擎未加载"; return; }
   const THREE = window.THREE;
@@ -356,30 +356,12 @@
   tick();
 
 
-  // 艺人切换与文案
+  // 同一颗星球：不按艺人切换。TOP 的待补位置在城市列表旁边。
   (function () {
-    const esc = J.esc;
-    document.getElementById("nav-archive").href = J.artistHref("index.html", A);
-    document.getElementById("nav-universe").href = J.artistHref("universe.html", A);
-    document.getElementById("u-back").href = J.artistHref("index.html", A);
-    document.getElementById("foot-archive").href = J.artistHref("index.html", A);
-    document.getElementById("artist-tabs").innerHTML =
-      '<span class="artist-label">艺人</span>' +
-      J.artists.map(a =>
-        '<a class="artist-tab' + (a.id === A.id ? ' on' : '') + '" href="' + J.artistHref("universe.html", a) + '">' + esc(a.name) +
-        (a.placeholder ? '<small>待补</small>' : '<small>' + J.cities(a).length + ' 城</small>') + '</a>'
-      ).join("");
     const desc = document.getElementById("u-desc");
-    if (A.placeholder) {
-      desc.textContent = A.name + "的演出城市待补。之后补上场次，城市就会出现在这颗小星球上。";
-      document.getElementById("u-shows").textContent = "—";
-      document.getElementById("u-cities").textContent = "—";
-      document.getElementById("u-tours").textContent = "—";
-      document.getElementById("city-count").textContent = "待补";
-    } else {
-      const t = (A.tours[0] || {}).title || "";
-      desc.textContent = A.name + "「" + t + "」巡演的 " + tour.cityCount + " 座城市，都住在这颗小星球上啦。";
-      document.getElementById("u-tours").textContent = A.tours.length;
-    }
+    const names = J.artists.map(a => a.name).join("、");
+    const t = (A.tours[0] || {}).title || "";
+    desc.textContent = names + "放在同一颗小星球上。" + A.name + "「" + t + "」巡演的 " + tour.cityCount + " 座城市已经在这里。TOP 登陆少年组合的城市待补。";
+    document.getElementById("u-tours").textContent = A.tours.length;
   })();
 })();

@@ -1,5 +1,5 @@
-/* Jilly宇宙 v4 · 数据
-   按艺人分开：每位艺人下面有自己的巡演和场次。
+/* Jilly宇宙 v5 · 数据
+   黄子弘凡和 TOP 登陆少年组合放在同一本册子、同一颗星球里。
    weibo：对应微博链接，留空 = 显示「微博链接待补」。填的时候写成完整网址，例如 https://weibo.com/... 
    黄子弘凡「除了快乐禁止入内」为公开巡演行程样板，不是个人到场记录。 */
 window.JILLY_ARTISTS = [
@@ -254,6 +254,108 @@ window.JILLY_ARTISTS = [
   }
 ];
 
+
+/* 场馆图：只放能确认是该场馆（或该场馆所在园区）的 Wikimedia Commons 图片。
+   键是「城市/场馆」，和上面场次里的城市、场馆一致。
+   没有图的场馆，城市页显示「场馆图待补」。来源见 credits.html。 */
+window.JILLY_VENUE_IMAGES = {
+  "上海/梅赛德斯-奔驰文化中心": {
+    src: "assets/venues/shanghai-mercedes.jpg",
+    caption: "梅赛德斯-奔驰文化中心外立面，招牌写着 Mercedes-Benz Arena",
+    title: "File:Exterior of Mercedes-Benz Arena, Shanghai.JPG",
+    page: "https://commons.wikimedia.org/wiki/File:Exterior_of_Mercedes-Benz_Arena,_Shanghai.JPG",
+    author: "SSYoung",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "北京/华熙LIVE·五棵松": {
+    src: "assets/venues/beijing-wukesong.jpg",
+    caption: "五棵松体育馆外立面（华熙LIVE·五棵松的前身名称是五棵松体育馆）",
+    title: "File:Multicoloured Wukesong Arena Facade.jpg",
+    page: "https://commons.wikimedia.org/wiki/File:Multicoloured_Wukesong_Arena_Facade.jpg",
+    author: "Tim Wang from Beijing, China",
+    license: "CC BY-SA 2.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "成都/东安湖体育公园多功能体育馆": {
+    src: "assets/venues/chengdu-dongan.jpg",
+    caption: "东安湖体育公园。这是园区全景，不是单独标明的多功能体育馆",
+    title: "File:成都东安湖体育公园 Chengdu Dong'an Lake Sports Park.jpg",
+    page: "https://commons.wikimedia.org/wiki/File:%E6%88%90%E9%83%BD%E4%B8%9C%E5%AE%89%E6%B9%96%E4%BD%93%E8%82%B2%E5%85%AC%E5%9B%AD_Chengdu_Dong%27an_Lake_Sports_Park.jpg",
+    author: "FISU",
+    license: "CC BY 3.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/3.0"
+  },
+  "厦门/厦门奥林匹克体育中心-凤凰体育馆": {
+    src: "assets/venues/xiamen-olympic.jpg",
+    caption: "厦门奥林匹克体育中心航拍。这是园区，不是单独标明的凤凰体育馆",
+    title: "File:Xiamen Olympic Sports Center 20260103.jpg",
+    page: "https://commons.wikimedia.org/wiki/File:Xiamen_Olympic_Sports_Center_20260103.jpg",
+    author: "Nat4Eben",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "澳门/银河综艺馆": {
+    src: "assets/venues/macau-galaxy.jpg",
+    caption: "银河综艺馆入口，招牌写着 GALAXY ARENA 银河综艺馆",
+    title: "File:MC 澳門 Macau 路氹 Cotai shuttle bus view 銀河綜藝館 Galaxy Arena n 澳門安達仕酒店.Galaxy Andaz 澳門蓮花路 Estrada Flor de Lótus November 2023 R12S 01.jpg",
+    page: "https://commons.wikimedia.org/wiki/File:MC_%E6%BE%B3%E9%96%80_Macau_%E8%B7%AF%E6%B0%B9_Cotai_shuttle_bus_view_%E9%8A%80%E6%B2%B3%E7%B6%9C%E8%97%9D%E9%A4%A8_Galaxy_Arena_n_%E6%BE%B3%E9%96%80%E5%AE%89%E9%81%94%E4%BB%95%E9%85%92%E5%BA%97.Galaxy_Andaz_%E6%BE%B3%E9%96%80%E8%93%AE%E8%8A%B1%E8%B7%AF_Estrada_Flor_de_L%C3%B3tus_November_2023_R12S_01.jpg",
+    author: "Bita RmJohnson Liuosa",
+    license: "CC0",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "杭州/杭州奥体中心体育馆": {
+    src: "assets/venues/hangzhou-gym.jpg",
+    caption: "杭州奥体博览城的体育馆与游泳馆。来源说明写明右侧一翼是体育馆",
+    title: "File:Gymnasium&Natatorium in Hangzhou Olympic Sports Expo Center2021.jpg",
+    page: "https://commons.wikimedia.org/wiki/File:Gymnasium%26Natatorium_in_Hangzhou_Olympic_Sports_Expo_Center2021.jpg",
+    author: "Charlie fong",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "广州/广州国际体育演艺中心": {
+    src: "assets/venues/guangzhou-arena.jpg",
+    caption: "广州国际体育演艺中心东北门，外墙有中文馆名",
+    title: "File:Guangzhou International Sports Arena (NE).jpg",
+    page: "https://commons.wikimedia.org/wiki/File:Guangzhou_International_Sports_Arena_(NE).jpg",
+    author: "WKDx417",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "天津/天津奥林匹克中心体育馆": {
+    src: "assets/venues/tianjin-shuidi.jpg",
+    caption: "天津奥林匹克中心体育馆，俗称水滴",
+    title: "File:Tianjin shuidi.JPG",
+    page: "https://commons.wikimedia.org/wiki/File:Tianjin_shuidi.JPG",
+    author: "Patrickshichuan",
+    license: "CC BY-SA 3.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "上海/浦发银行东方体育中心": {
+    src: "assets/venues/shanghai-oriental.jpg",
+    caption: "上海东方体育中心",
+    title: "File:Shanghai Oriental Sports Center 5.jpg",
+    page: "https://commons.wikimedia.org/wiki/File:Shanghai_Oriental_Sports_Center_5.jpg",
+    author: "钉钉",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "长沙/湖南国际会展中心（芒果馆）": {
+    src: "assets/venues/changsha-mango.jpg",
+    caption: "湖南国际会展中心，也称芒果馆",
+    title: "File:201906 Hunan International Convention & Exhibition Center.jpg",
+    page: "https://commons.wikimedia.org/wiki/File:201906_Hunan_International_Convention_%26_Exhibition_Center.jpg",
+    author: "MNXANL",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+};
+
+/* 座位号：现在全部留空，不要预填。
+   以后在对应场次里加 "seat": "看台 3 区 12 排 8 号" 这样的文字。
+   留空时城市页显示「座位视角待补」。填了之后显示座位看向舞台的示意图，不是现场照片。
+   座位视角旁边的照片、视频也留空，之后自己补。 */
+
 /* 城市页内容：照片和记录之后自己补。键是「艺人id/城市」，例如 
    "huangzihongfan/上海": { photos: ["assets/photos/xxx.jpg"], note: "..." }
    没写的城市会显示空位。 */
@@ -287,7 +389,7 @@ window.JILLY = (function () {
   return {
     artists, param, artist, concerts, cities, esc,
     artistHref: (page, a) => page + "?artist=" + q(a.id),
-    cityHref: (a, city) => "city.html?artist=" + q(a.id) + "&city=" + q(city),
+    cityHref: (a, city) => "city.html?city=" + q(city),
     isWeibo: url => /^https?:\/\/(www\.|m\.)?weibo\.(com|cn)\//i.test(url || "")
   };
 })();

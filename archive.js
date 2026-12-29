@@ -1,52 +1,25 @@
-/* Jilly宇宙 v4 · 艺人切换 + 书下面的每一场 */
+/* Jilly宇宙 v5 · 同一本册子下面的每一场：按艺人分段，之后慢慢补 */
 (function () {
   const J = window.JILLY;
-  const A = J.artist();
   const esc = J.esc;
   const fmt = d => d.replace(/-/g, ".");
   const pad = n => String(n).padStart(2, "0");
+  const main = J.artists.find(a => !a.placeholder) || J.artists[0];
+  const shows = J.concerts(main);
+  const cities = J.cities(main);
+  const tourTitle = (main.tours[0] || {}).title || "";
+  const names = J.artists.map(a => a.name).join(" · ");
 
-  // 导航保持当前艺人
-  document.getElementById("nav-archive").href = J.artistHref("index.html", A);
-  document.getElementById("nav-universe").href = J.artistHref("universe.html", A);
-  document.getElementById("foot-universe").href = J.artistHref("universe.html", A);
-
-  // 艺人切换
-  document.getElementById("artist-tabs").innerHTML =
-    '<span class="artist-label">艺人</span>' +
-    J.artists.map(a =>
-      '<a class="artist-tab' + (a.id === A.id ? ' on' : '') + '" href="' + J.artistHref("index.html", a) + '"' +
-      (a.id === A.id ? ' aria-current="true"' : '') + '>' + esc(a.name) +
-      (a.placeholder ? '<small>待补</small>' : '<small>' + J.concerts(a).length + ' 场</small>') + '</a>'
-    ).join("");
-
-  const content = document.getElementById("artist-content");
-  const empty = document.getElementById("empty-artist");
-
-  if (A.placeholder) {
-    content.hidden = true;
-    empty.hidden = false;
-    document.getElementById("empty-name").textContent = A.name;
-    document.getElementById("head-sub").textContent = A.name + " · 演出记录待补";
-    document.getElementById("head-chips").innerHTML =
-      '<span class="chip"><b>—</b><span>场次</span></span><span class="chip"><b>—</b><span>城市</span></span>';
-    document.title = "Jilly宇宙 · " + A.name;
-    return;
-  }
-
-  const shows = J.concerts(A);
-  const cities = J.cities(A);
-  const tourTitle = (A.tours[0] || {}).title || "";
-  document.getElementById("head-sub").textContent = A.name + "「" + tourTitle + "」巡回演唱会 · 公开巡演行程样板";
+  document.getElementById("head-sub").textContent = names + " · 同一本演唱会档案";
   document.getElementById("head-chips").innerHTML =
-    '<span class="chip"><b>' + shows.length + '</b><span>场次</span></span>' +
+    '<span class="chip"><b>' + shows.length + '</b><span>' + esc(main.name) + ' 场次</span></span>' +
     '<span class="chip"><b>' + cities.length + '</b><span>城市</span></span>' +
-    '<span class="chip"><b>' + A.tours.length + '</b><span>巡演</span></span>';
-  document.getElementById("shows-sub").textContent = A.name + "「" + tourTitle + "」 · 按时间排列的公开巡演行程，不代表每一场都去过";
+    '<span class="chip"><b>' + J.artists.length + '</b><span>艺人 · 同一本</span></span>';
+  document.getElementById("shows-sub").textContent = "往下滑动，之后可以慢慢补不同的人和对应微博。现在是" + main.name + "「" + tourTitle + "」的公开巡演行程，不代表每一场都去过。";
 
   document.getElementById("show-jump").innerHTML = shows.map(c =>
     '<a href="#show-' + c.id + '" title="' + esc(c.city + " " + fmt(c.date)) + '">' + pad(c.id) + '</a>'
-  ).join("");
+  ).join("") + '<a href="#artist-top" title="TOP 登陆少年组合 · 待补">TOP</a>';
 
   function weiboSlot(c) {
     if (J.isWeibo(c.weibo)) {
@@ -57,13 +30,15 @@
   const blank = (k, tall) => '<div class="field blank' + (tall ? ' tall' : '') + '"><span class="k">' + k + '</span><span class="v">留空，之后自己填</span></div>';
   const field = (k, v) => '<div class="field"><span class="k">' + k + '</span><span class="v">' + esc(v) + '</span></div>';
 
-  document.getElementById("show-list").innerHTML = shows.map(c =>
+  const huang = '<div class="artist-block" id="artist-huang">' +
+    '<div class="artist-block-head"><h3>' + esc(main.name) + '</h3><p>「' + esc(tourTitle) + '」 · ' + shows.length + ' 场 · 公开巡演行程样板</p></div>' +
+    shows.map(c =>
     '<article class="show-card" id="show-' + c.id + '">' +
       '<div class="show-side">' +
         '<span class="show-no">NO. ' + pad(c.id) + '</span>' +
         '<div class="show-date">' + fmt(c.date) + '</div>' +
         '<div class="show-city">' + esc(c.city) + '</div>' +
-        '<a class="city-link" href="' + J.cityHref(A, c.city) + '">' + esc(c.city) + '城市页 →</a>' +
+        '<a class="city-link" href="' + J.cityHref(main, c.city) + '">' + esc(c.city) + '城市页 →</a>' +
       '</div>' +
       '<div class="show-main">' +
         '<div class="show-banner small">' +
@@ -73,7 +48,7 @@
           '<span class="city-badge">' + esc(c.city) + '站</span>' +
           '<img class="banner-cat" src="assets/logo.png" alt="">' +
         '</div>' +
-        '<h3>' + esc(A.name) + '</h3>' +
+        '<h3>' + esc(main.name) + '</h3>' +
         '<p class="en">「' + esc(c.tour) + '」巡回演唱会 · 第 ' + c.id + ' 场</p>' +
         '<div class="fields two">' +
           field("日期", fmt(c.date)) +
@@ -86,5 +61,30 @@
         '<div class="weibo-row"><span class="weibo-k">对应微博</span>' + weiboSlot(c) + '</div>' +
       '</div>' +
     '</article>'
+  ).join("") + '</div>';
+
+  const pending = J.artists.filter(a => a.placeholder || !(a.tours || []).length).map(a =>
+    '<div class="artist-block pending-block" id="artist-top">' +
+      '<div class="artist-block-head"><h3>' + esc(a.name) + '</h3><p class="empty-tag">待补</p></div>' +
+      '<article class="show-card pending-card">' +
+        '<div class="show-side">' +
+          '<span class="show-no">待补</span>' +
+          '<div class="show-city">' + esc(a.name) + '</div>' +
+        '</div>' +
+        '<div class="show-main">' +
+          '<h3>' + esc(a.name) + '</h3>' +
+          '<p class="en">场次待补 · 之后慢慢补这个人和对应微博</p>' +
+          '<div class="fields two">' +
+            '<div class="field blank"><span class="k">日期</span><span class="v">待补</span></div>' +
+            '<div class="field blank"><span class="k">城市</span><span class="v">待补</span></div>' +
+            '<div class="field blank"><span class="k">场馆</span><span class="v">待补</span></div>' +
+            blank("座位") +
+          '</div>' +
+          '<div class="weibo-row"><span class="weibo-k">对应微博</span><span class="weibo-slot" aria-disabled="true">微博链接待补</span></div>' +
+        '</div>' +
+      '</article>' +
+    '</div>'
   ).join("");
+
+  document.getElementById("show-list").innerHTML = huang + pending;
 })();

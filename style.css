@@ -374,3 +374,50 @@ img { image-rendering: pixelated; }
   .show-card, .city-page { grid-template-columns: 1fr; }
   .fields.two, .slot-grid { grid-template-columns: 1fr; }
 }
+
+/* v5 · 同一本册子、场馆、座位视角 */
+.toc-other {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  width: 100%; margin-top: 8px; padding: 6px 8px;
+  border: 2px dashed #2b4c7e; background: #fff6cc; color: #2b4c7e;
+  font: inherit; cursor: pointer; text-align: left;
+}
+.toc-other.cur { background: #ffe08a; }
+.artist-stack { display: grid; gap: 8px; margin-top: 12px; }
+.artist-in-book { border: 2px solid #2b4c7e; background: #fffdf4; padding: 8px 10px; display: grid; gap: 2px; }
+.artist-in-book.pending { border-style: dashed; background: #fff6cc; }
+.artist-in-book b { font-size: 15px; }
+.artist-in-book small { opacity: .8; }
+.artist-block { margin-top: 22px; }
+.artist-block-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.artist-block-head h3 { margin: 0; }
+.pending-block { border-top: 3px dashed #2b4c7e; padding-top: 16px; }
+.top-pending { margin-top: 12px; border: 2px dashed #2b4c7e; background: #fff6cc; padding: 10px; display: grid; gap: 4px; }
+.top-pending span { font-weight: 700; }
+.city-page { grid-template-columns: 0.9fr 1.1fr; }
+.venue-panel, .seat-panel { grid-column: 1 / -1; }
+.venue-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 12px; }
+.venue-card { margin: 0; border: 3px solid #2b4c7e; background: #fffdf4; overflow: hidden; }
+.venue-card img { display: block; width: 100%; height: 210px; object-fit: cover; }
+.venue-card figcaption, .venue-card.empty { padding: 10px; display: grid; gap: 4px; }
+.venue-card.empty { min-height: 140px; align-content: center; border-style: dashed; }
+.venue-miss { color: #2b4c7e; }
+.seat-block { margin-top: 14px; border-top: 2px dashed #c9d7ea; padding-top: 10px; }
+.seat-pending { border: 2px dashed #2b4c7e; background: #fff6cc; padding: 16px; display: grid; gap: 6px; }
+.seat-svg { width: min(420px, 100%); height: auto; display: block; margin-top: 8px; }
+.media-slots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+.demo-note { background: #fff6cc; border: 2px dashed #2b4c7e; padding: 6px 8px; }
+.credits { display: grid; gap: 14px; margin-top: 16px; }
+.credit-card { border: 3px solid #2b4c7e; background: #fffdf4; padding: 12px; display: grid; grid-template-columns: 180px 1fr; gap: 12px; }
+.credit-card img { width: 100%; height: 120px; object-fit: cover; border: 2px solid #2b4c7e; }
+.credit-card p { margin: 4px 0; overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+  .credit-card { grid-template-columns: 1fr; }
+  .media-slots { grid-template-columns: 1fr; }
+}
+.toc-other { margin: 6px 0 2px; padding: 4px 8px; font-size: 13px; }
+.media-slots .photo.empty { aspect-ratio: auto; min-height: 88px; }
+.media-slots .photo.empty:first-child { grid-column: auto; }
+.seat-pending { min-height: 88px; }
+.cover-back .toc li, .face.back .toc li { padding: 1px 6px; font-size: 12px; line-height: 1.25; }
+.toc-other { margin: 4px 0 1px; padding: 2px 8px; font-size: 12px; }
