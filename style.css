@@ -80,7 +80,7 @@ img { image-rendering: pixelated; }
 .stage {
   position: relative;
   margin: 14px auto 0;
-  height: 600px;
+  height: auto;
   perspective: 2600px;
   display: flex; justify-content: center;
 }
@@ -286,7 +286,7 @@ img { image-rendering: pixelated; }
 .sheet.turning .face.front::after, .cover.turning .face.front::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,58,150,.18), transparent 40%); pointer-events: none; }
 
 /* 控制条 */
-.controls { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 18px 0 6px; flex-wrap: wrap; }
+.controls { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 14px; margin: 18px 0 6px; flex-wrap: wrap; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; min-width: 104px; padding: 6px 18px; border: 3px solid var(--blue); border-radius: 14px; background: #fffdf6; color: var(--blue-deep); box-shadow: 0 4px 0 var(--blue); cursor: pointer; font-size: 15px; }
 .btn:hover { transform: translateY(1px); box-shadow: 0 3px 0 var(--blue); }
 .btn.primary { background: var(--yellow); }
@@ -343,7 +343,7 @@ img { image-rendering: pixelated; }
 .planet-tip { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 5; padding: 5px 14px; border: 2.5px solid var(--blue); border-radius: 999px; background: rgba(255,250,230,.94); font-size: 13px; pointer-events: none; }
 
 @media (max-width: 900px) {
-  .stage { height: 560px; }
+  .stage { height: auto; }
   .book { height: 540px; }
   .card.welcome, .card.list { position: static; width: auto; margin: 10px 0; }
   .planet-shell { height: 560px; }
