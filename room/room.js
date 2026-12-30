@@ -43,15 +43,23 @@
     const dark = theme === "dark";
     document.body.classList.toggle("is-dark", dark);
     localStorage.setItem("jilly_room_theme", theme);
-    if (roomBase) roomBase.src = dark ? "assets/room3/room-night.png" : "assets/room3/room-day.png";
+    if (roomBase) {
+      const tod = dark ? "night" : "day";
+      let state = "";
+      if (hover.bed) state += "-awake";
+      if (shadeClosed) state += "-shade";
+      roomBase.src = "assets/room3/room-" + tod + state + ".png";
+    }
     if (clouds) clouds.src = dark ? "assets/room3/stars.png" : "assets/room3/clouds.png";
 
     show(posters, hover.posters, "poster-hover-overlay");
-    show(bed, hover.bed, "bed-awake-overlay");
+    // Bed hover is a full aligned frame on the base, not a silhouette patch.
+    show(bed, false);
     if (lampOn) show(lamp, true, "lamp-on-overlay");
     else if (hover.lamp) show(lamp, true, "lamp-hover-overlay");
     else show(lamp, false);
-    show(shade, shadeClosed, "blinds-closed-overlay");
+    // Closed blinds are baked into the shade base, including removed window light.
+    show(shade, false);
     show(shadeHover, !shadeClosed && hover.shade, "blinds-hover-overlay");
     show(printer, hover.printer, "printer-out-overlay");
   }
