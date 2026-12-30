@@ -384,7 +384,18 @@
     const desc = document.getElementById("u-desc");
     const names = J.artists.map(a => a.name).join("、");
     const t = (A.tours[0] || {}).title || "";
-    desc.textContent = names + "放在同一颗小星球上。" + A.name + "「" + t + "」巡演的 " + tour.cityCount + " 座城市已经在这里。TOP 登陆少年组合的城市待补。";
+    const topA = J.artists.find(a => a.id === "top");
+    const topDone = topA && !topA.placeholder && (topA.tours || []).length;
+    desc.textContent = names + "放在同一颗小星球上。" + A.name + "「" + t + "」巡演的 " + tour.cityCount + " 座城市已经在这里。" + (topDone ? "TOP 登陆少年组合的 " + J.concerts(topA).length + " 场次列在旁边。" : "TOP 登陆少年组合的城市待补。");
+    const box = document.getElementById("top-pending");
+    if (box && topDone) {
+      const cs = J.cities(topA);
+      const fmtD = d => d.replace(/-/g, ".");
+      box.classList.add("top-filled-box");
+      box.innerHTML = "<b>" + J.esc(topA.name) + "</b><span>" + J.concerts(topA).length + " 场次 · " + cs.length + " 城</span>" +
+        '<div class="top-cities">' + cs.map(c => "<div><span>" + J.esc(c.city) + "</span><span>" + c.shows.map(x => fmtD(x.date)).join("、") + "</span></div>").join("") + "</div>" +
+        "<small>公开演唱会行程。星球上仍是" + J.esc(A.name) + "的巡演城市。</small>";
+    }
     document.getElementById("u-tours").textContent = A.tours.length;
   })();
 })();

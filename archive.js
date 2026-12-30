@@ -19,7 +19,7 @@
 
   document.getElementById("show-jump").innerHTML = shows.map(c =>
     '<a href="#show-' + c.id + '" title="' + esc(c.city + " " + fmt(c.date)) + '">' + pad(c.id) + '</a>'
-  ).join("") + '<a href="#artist-top" title="TOP 登陆少年组合 · 待补">TOP</a>';
+  ).join("") + '<a href="#artist-top" title="TOP 登陆少年组合">TOP</a>';
 
   function weiboSlot(c) {
     if (J.isWeibo(c.weibo)) {
@@ -63,7 +63,45 @@
     '</article>'
   ).join("") + '</div>';
 
-  const pending = J.artists.filter(a => a.placeholder || !(a.tours || []).length).map(a =>
+  const topFilled = J.artists.filter(a => a !== main && !a.placeholder && (a.tours || []).length);
+  const topBlocks = topFilled.map(a => {
+    const list = J.concerts(a);
+    const cityN = J.cities(a).length;
+    return '<div class="artist-block top-block" id="artist-top">' +
+      '<div class="artist-block-head"><div><h3>' + esc(a.name) + '</h3><p>' + a.tours.length + ' 场演唱会 · ' + list.length + ' 场次 · ' + cityN + ' 城 · 公开演唱会行程，座位、小记、观后感和微博之后自己补</p></div></div>' +
+      list.map((c, i) => {
+        const no = i + 1;
+        return '<article class="show-card top-show" id="top-show-' + no + '">' +
+          '<div class="show-side">' +
+            '<span class="show-no">NO. ' + pad(no) + '</span>' +
+            '<div class="show-date">' + fmt(c.date) + '</div>' +
+            '<div class="show-city">' + esc(c.city) + '</div>' +
+          '</div>' +
+          '<div class="show-main">' +
+            '<div class="show-banner small">' +
+              '<span class="curtain l"></span><span class="curtain r"></span>' +
+              '<span class="spot l"></span><span class="spot r"></span>' +
+              '<span class="stage-floor"></span>' +
+              '<span class="city-badge">' + esc(c.city) + '站</span>' +
+              '<img class="banner-cat" src="assets/logo.png" alt="">' +
+            '</div>' +
+            '<h3>' + esc(a.name) + '</h3>' +
+            '<p class="en">「' + esc(c.tour) + '」演唱会 · ' + esc(c.city) + '站 · 第 ' + c.id + ' 场</p>' +
+            '<div class="fields two">' +
+              field("日期", fmt(c.date)) +
+              field("城市", c.city) +
+              field("场馆", c.venue) +
+              blank("座位") +
+              blank("小记") +
+              blank("观后感") +
+            '</div>' +
+            '<div class="weibo-row"><span class="weibo-k">对应微博</span>' + weiboSlot(c) + '</div>' +
+          '</div>' +
+        '</article>';
+      }).join("") + '</div>';
+  }).join("");
+
+  const pending = J.artists.filter(a => a !== main && (a.placeholder || !(a.tours || []).length)).map(a =>
     '<div class="artist-block pending-block" id="artist-top">' +
       '<div class="artist-block-head"><div><h3>' + esc(a.name) + '</h3><p class="empty-tag">待补</p></div></div>' +
       '<article class="show-card pending-card">' +
@@ -86,7 +124,7 @@
     '</div>'
   ).join("");
 
-  document.getElementById("show-list").innerHTML = huang + pending;
+  document.getElementById("show-list").innerHTML = huang + topBlocks + pending;
 
   const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const cards = document.querySelectorAll(".show-card");

@@ -24,6 +24,10 @@
   const shows = tour.concerts;
   const N = shows.length;
   const otherNames = others.map(a => a.name).join("、");
+  const filledOthers = others.filter(a => !a.placeholder && (a.tours || []).length);
+  const otherShows = filledOthers.reduce((acc, a) => acc.concat(J.concerts(a).map(c => Object.assign({ artist: a.name }, c))), []);
+  const otherFilled = filledOthers.length > 0 && filledOthers.length === others.length;
+  const otherStatus = otherFilled ? otherShows.length + " 场" : "待补";
 
   const fmt = d => d.replace(/-/g, ".");
   const pad = n => String(n).padStart(2, "0");
@@ -33,7 +37,7 @@
 
   function tocHtml(cur) {
     return others.map(a =>
-      '<button type="button" class="toc-other" data-top="1"><span>' + a.name + '</span><span class="d">待补</span></button>'
+      '<button type="button" class="toc-other" data-top="1"><span>' + a.name + '</span><span class="d">' + ((!a.placeholder && (a.tours || []).length) ? J.concerts(a).length + ' 场' : '待补') + '</span></button>'
     ).join("") +
     '<ul class="toc">' + shows.map(c =>
       '<li data-show="' + c.id + '"' + (c.id === cur ? ' class="cur"' : "") + '>' +
@@ -64,7 +68,7 @@
         '<div class="cover-kicker">JILLY UNIVERSE</div>' +
         '<div class="cover-title">Jilly宇宙</div>' +
         '<div class="cover-sub">演唱会档案</div>' +
-        '<div class="cover-tour">' + tour.artist + '「' + tour.title + '」<br>' + otherNames + ' · 待补<br>同一本册子 · 公开行程样板</div>' +
+        '<div class="cover-tour">' + tour.artist + '「' + tour.title + '」<br>' + otherNames + ' · ' + otherStatus + '<br>同一本册子 · 公开行程样板</div>' +
         '<div class="cover-open">拖页角或点这里翻开 →</div>' +
       '</div>';
 
@@ -93,6 +97,9 @@
       return '<div class="artist-in-book pending"><div><b>' + a.name + '</b><span>演出记录待补</span><small>场次、日期、城市之后自己补，这里不预填</small></div></div>';
     }
     const cs = J.concerts(a);
+    if (a !== main) {
+      return '<div class="artist-in-book"><div><b>' + a.name + '</b><span>' + a.tours.length + ' 场演唱会 · ' + cs.length + ' 场次 · ' + J.cities(a).length + ' 城</span><small>公开演唱会行程，座位、小记、观后感和微博之后自己补</small></div></div>';
+    }
     return '<div class="artist-in-book"><div><b>' + a.name + '</b><span>「' + ((a.tours[0] || {}).title || "") + '」 · ' + cs.length + ' 场 · ' + J.cities(a).length + ' 城</span><small>公开巡演行程样板，不代表每一场都去过</small></div></div>';
   }).join("");
 
@@ -101,7 +108,7 @@
       '<div class="pg-top"><span>ABOUT</span><span>JILLY UNIVERSE</span></div>' +
       '<h2>同一本现场档案</h2>' +
       '<p class="en">' + artists.map(a => a.name).join(" · ") + '</p>' +
-      '<div class="intro-card">这本小册子把几位艺人放在一起。' + tour.artist + '「' + tour.title + '」按时间收录公开行程：每一场的日期、城市和场馆。座位、小记和观后感都留了空位。' + otherNames + '的场次还没有补，只留待补位置。</div>' +
+      '<div class="intro-card">这本小册子把几位艺人放在一起。' + tour.artist + '「' + tour.title + '」按时间收录公开行程：每一场的日期、城市和场馆。座位、小记和观后感都留了空位。' + (otherFilled ? otherNames + '按时间收录公开演唱会行程：每一场的日期、城市和场馆。</div>' : otherNames + '的场次还没有补，只留待补位置。</div>') +
       '<div class="artist-stack">' + artistCards + '</div>' +
       num("02") +
     '</div>'
@@ -133,7 +140,19 @@
     );
   }
 
-  const topPage = page(
+  const topPage = otherFilled ? page(
+    '<div class="pg top-page top-filled">' +
+      '<div class="pg-top"><span>TOP</span><span>LIVE ARCHIVE</span></div>' +
+      '<h2>' + otherNames + '</h2>' +
+      '<p class="en">' + filledOthers.reduce((n, a) => n + a.tours.length, 0) + ' 场演唱会 · ' + otherShows.length + ' 场次 · 公开演唱会行程</p>' +
+      '<ol class="top-list">' + otherShows.map((c, i) =>
+        '<li><span class="n">' + pad(i + 1) + '</span><span class="d">' + fmt(c.date) + '</span><span class="c">' + c.city + '</span>' +
+        '<span class="v">' + c.venue + '</span><span class="t">「' + c.tour.replace(/^浪漫主义系列演唱会——/, '') + '」</span></li>'
+      ).join("") + '</ol>' +
+      '<p class="top-note">座位、小记、观后感和对应微博留空，之后自己补。</p>' +
+      '<p><a class="btn primary" href="universe.html">去我的宇宙看看 →</a></p>' +
+    '</div>'
+  ) : page(
     '<div class="pg top-page">' +
       '<div class="pg-top"><span>TO BE FILLED</span><span>LIVE ARCHIVE</span></div>' +
       '<div class="end-card">' +
@@ -155,7 +174,7 @@
       '<img src="assets/logo.png" alt="" class="end-logo">' +
       '<h2>这本册子，先到这里</h2>' +
       '<p>' + tour.artist + ' ' + N + ' 场 · ' + tour.cityCount + ' 座城市</p>' +
-      '<p>' + otherNames + ' · 待补</p>' +
+      '<p>' + otherNames + ' · ' + otherStatus + '</p>' +
       '<p><a class="btn primary" href="universe.html">去我的宇宙看看 →</a></p>' +
     '</div></div>',
     true
@@ -209,7 +228,7 @@
     if (idx === PAGE_TOC) return "目录";
     if (idx === PAGE_INTRO) return "介绍";
     if (idx >= PAGE_SHOW0 && idx < PAGE_TOP) return "第 " + (idx - PAGE_SHOW0 + 1) + " 场";
-    if (idx === PAGE_TOP) return otherNames + " · 待补";
+    if (idx === PAGE_TOP) return otherNames + " · " + otherStatus;
     return "末页";
   }
 
