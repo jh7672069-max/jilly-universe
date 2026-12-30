@@ -974,3 +974,18 @@ body.cabinet-open { overflow: hidden; }
 .btn.primary:hover { background: linear-gradient(180deg, #fce8f0 0%, #ffe38f 100%); }
 .nav-back { background: linear-gradient(180deg, #fff6d0 0%, #ffe38f 100%); }
 .nav-back:hover { background: linear-gradient(180deg, #fce8f0 0%, #ffe38f 100%); }
+
+
+/* return to pixel room — small, non-intrusive */
+.nav-room{
+  margin-left: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--ink, #5a4a3a) 35%, transparent);
+  color: var(--ink, #5a4a3a);
+  text-decoration: none;
+  font-size: 0.82rem;
+  opacity: 0.85;
+  white-space: nowrap;
+}
+.nav-room:hover{ opacity: 1; background: color-mix(in srgb, #fff 55%, transparent); }
