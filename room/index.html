@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jilly 的房间</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="logo-link" href="index.html" aria-label="房间">
+        <img class="logo" src="assets/logo.png" alt="Jilly logo" width="64" height="56" />
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="index.html" aria-current="page">房间</a>
+        <a href="../index.html">Jilly宇宙</a>
+        <a href="about.html">个人介绍</a>
+        <button type="button" class="nav-pending" data-pending="创作工坊（待定）">创作 · 待定</button>
+      </nav>
+    </header>
+
+    <section class="hero" id="home">
+      <div class="room-stage" id="roomStage">
+        <img class="room-art" src="assets/room.png" alt="像素小房间：床上是 Jilly 和竹志" draggable="false" />
+
+        <!-- 热区：百分比相对房间图 -->
+        <a class="hotspot poster" href="../index.html" style="left:55%; top:22%; width:16%; height:20%;"
+           title="进入 Jilly宇宙 · 生活" aria-label="墙上的海报：进入 Jilly宇宙">
+          <span class="hot-label">Jilly宇宙 · 生活</span>
+        </a>
+
+        <a class="hotspot bed-jilly" href="about.html" style="left:27%; top:38%; width:16%; height:20%;"
+           title="Jilly（形象占位）· 个人介绍" aria-label="床上的 Jilly，进入个人介绍">
+          <span class="hot-label">Jilly · 个人介绍</span>
+        </a>
+
+        <button type="button" class="hotspot bed-zhuzhi" style="left:42%; top:36%; width:13%; height:18%;"
+                data-pending="竹志在睡觉～入口待定" aria-label="床上的竹志（待定入口）">
+          <span class="hot-label">竹志 · 待定</span>
+        </button>
+
+        <button type="button" class="hotspot window" style="left:7%; top:22%; width:15%; height:24%;"
+                data-pending="窗户 · 待定入口" aria-label="窗户（待定入口）">
+          <span class="hot-label">窗户 · 待定</span>
+        </button>
+
+        <button type="button" class="hotspot lamp" style="left:10%; top:50%; width:12%; height:16%;"
+                data-pending="小灯 · 待定入口" aria-label="床头灯（待定入口）">
+          <span class="hot-label">小灯 · 待定</span>
+        </button>
+
+        <button type="button" class="hotspot desk" style="left:70%; top:48%; width:22%; height:26%;"
+                data-pending="小桌子 / 打印机 · 待定入口" aria-label="桌子和打印机（待定入口）">
+          <span class="hot-label">桌子 · 待定</span>
+        </button>
+
+        <button type="button" class="hotspot notes" style="left:40%; top:18%; width:13%; height:16%;"
+                data-pending="墙上便签 · 待定入口" aria-label="墙上便签（待定入口）">
+          <span class="hot-label">便签 · 待定</span>
+        </button>
+
+        <div class="room-caption" aria-hidden="true">hover / click around the room</div>
+      </div>
+
+      <div class="hero-copy">
+        <p class="hello">Hi，这里是 Jilly 的房间</p>
+        <h1 class="pixel-title">WELCOME<br />TO MY<br />ROOM</h1>
+        <p class="hint">把鼠标移到房间里点点看～<br />墙上海报会打开 <b>Jilly宇宙</b>（生活部分）。</p>
+        <ul class="legend">
+          <li><span class="dot poster"></span>海报 → Jilly宇宙</li>
+          <li><span class="dot me"></span>床上的我 → 个人介绍</li>
+          <li><span class="dot pending"></span>其他家具 → 待定入口</li>
+        </ul>
+      </div>
+    </section>
+
+    <p class="note-foot">床上的 Jilly 是像素占位形象（本地没找到本人照片），竹志基于现有白猫素材。等本人形象来了再换。</p>
+  </div>
+
+  <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+  <script src="room.js"></script>
+</body>
+</html>
