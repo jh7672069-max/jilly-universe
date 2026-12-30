@@ -3,82 +3,90 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Jilly 的房间</title>
+  <title>Welcome to my room · Jilly</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="wrap">
-    <header class="top">
-      <a class="logo-link" href="index.html" aria-label="房间">
-        <img class="logo" src="assets/logo.png" alt="Jilly logo" width="64" height="56" />
-      </a>
-      <nav class="nav" aria-label="主导航">
-        <a href="index.html" aria-current="page">房间</a>
-        <a href="../index.html">Jilly宇宙</a>
-        <a href="about.html">个人介绍</a>
-        <button type="button" class="nav-pending" data-pending="创作工坊（待定）">创作 · 待定</button>
-      </nav>
-    </header>
+  <div class="sky" aria-hidden="true"></div>
+  <img class="clouds" id="clouds" src="assets/room3/clouds.png" alt="" />
 
-    <section class="hero" id="home">
-      <div class="room-stage" id="roomStage">
-        <img class="room-art" src="assets/room.png" alt="像素小房间：床上是 Jilly 和竹志" draggable="false" />
+  <nav class="navbar" aria-label="主导航">
+    <a href="index.html" class="logo-link" aria-label="home">
+      <img class="logo" src="assets/room3/logo.png" alt="" />
+    </a>
+    <ul class="topbar">
+      <li><a class="nav-text" href="index.html">home</a></li>
+      <li><a class="nav-text" href="about.html">about</a></li>
+      <li><a class="nav-text" href="../index.html">work</a></li>
+      <li><a class="nav-text" href="#" data-pending="创作入口待定">resume</a></li>
+    </ul>
+    <button type="button" class="toggle" id="theme-toggle" aria-label="切换昼夜">
+      <svg class="toggle-art toggle-moon" viewBox="0 0 74 40" aria-hidden="true">
+        <rect x="1" y="1" width="72" height="38" rx="19" fill="#1d4ed8"/>
+        <path d="M48 8c-7 1-12 7-12 13s5 12 12 13c-9 2-18-5-18-13S39 6 48 8z" fill="#e8f1ff"/>
+      </svg>
+      <svg class="toggle-art toggle-sun" viewBox="0 0 74 40" aria-hidden="true">
+        <rect x="1" y="1" width="72" height="38" rx="19" fill="#e8f1ff"/>
+        <circle cx="24" cy="20" r="8" fill="#f5c542"/>
+        <g stroke="#f5c542" stroke-width="2">
+          <line x1="24" y1="6" x2="24" y2="10"/>
+          <line x1="24" y1="30" x2="24" y2="34"/>
+          <line x1="10" y1="20" x2="14" y2="20"/>
+          <line x1="34" y1="20" x2="38" y2="20"/>
+        </g>
+      </svg>
+    </button>
+  </nav>
 
-        <!-- 热区：百分比相对房间图 -->
-        <a class="hotspot poster" href="../index.html" style="left:55%; top:22%; width:16%; height:20%;"
-           title="进入 Jilly宇宙 · 生活" aria-label="墙上的海报：进入 Jilly宇宙">
-          <span class="hot-label">Jilly宇宙 · 生活</span>
-        </a>
+  <main class="stage">
+    <div class="room" id="room">
+      <img class="layer" id="room-base" src="assets/room3/room-day.png" alt="我的房间" />
+      <img class="layer state" id="shade" src="assets/room3/blinds-closed-overlay.png" alt="" hidden />
+      <img class="layer state" id="shade-hover" src="assets/room3/blinds-hover-overlay.png" alt="" hidden />
+      <img class="layer state" id="lamp" src="assets/room3/lamp-off-overlay.png" alt="" hidden />
+      <img class="layer state" id="printer" src="assets/room3/printer-out-overlay.png" alt="" hidden />
+      <img class="layer state" id="posters" src="assets/room3/poster-hover-overlay.png" alt="" hidden />
+      <img class="layer state" id="bed" src="assets/room3/bed-awake-overlay.png" alt="" hidden />
 
-        <a class="hotspot bed-jilly" href="about.html" style="left:27%; top:38%; width:16%; height:20%;"
-           title="Jilly（形象占位）· 个人介绍" aria-label="床上的 Jilly，进入个人介绍">
-          <span class="hot-label">Jilly · 个人介绍</span>
-        </a>
+      <a class="hit hit-posters" id="hit-posters" href="../index.html" aria-label="进入生活档案"></a>
+      <a class="hit hit-bed" id="hit-bed" href="about.html" aria-label="个人介绍"></a>
+      <button type="button" class="hit hit-lamp" id="hit-lamp" aria-label="切换台灯"></button>
+      <button type="button" class="hit hit-shade" id="hit-shade" aria-label="切换窗帘"></button>
+      <button type="button" class="hit hit-printer" id="hit-printer" data-pending="创作入口待定" aria-label="打印机，入口待定"></button>
 
-        <button type="button" class="hotspot bed-zhuzhi" style="left:42%; top:36%; width:13%; height:18%;"
-                data-pending="竹志在睡觉～入口待定" aria-label="床上的竹志（待定入口）">
-          <span class="hot-label">竹志 · 待定</span>
+      <div class="bubble posters-bubble" id="posters-bubble" hidden>visit life</div>
+      <div class="bubble bed-bubble" id="bed-bubble" hidden>Visit About Me</div>
+      <div class="bubble lamp-bubble" id="lamp-bubble" hidden>toggle lamp</div>
+      <div class="bubble shade-bubble" id="shade-bubble" hidden>toggle blinds</div>
+      <div class="bubble printer-bubble" id="printer-bubble" hidden>coming soon</div>
+    </div>
+
+    <div class="body-text">
+      <p class="greeting">Hello, I'm Jilly, and</p>
+      <h1 class="intro">WELCOME<br />TO MY ROOM</h1>
+      <p class="message"><span id="type-text"></span><span class="caret" aria-hidden="true"></span></p>
+      <div class="socials">
+        <button type="button" class="social" data-pending="社交链接待定" aria-label="社交待定" title="待定">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="6" fill="currentColor"/><text x="20" y="27" text-anchor="middle" font-size="16" font-family="Arial,sans-serif" font-weight="700" fill="#d7e8fb">in</text></svg>
         </button>
-
-        <button type="button" class="hotspot window" style="left:7%; top:22%; width:15%; height:24%;"
-                data-pending="窗户 · 待定入口" aria-label="窗户（待定入口）">
-          <span class="hot-label">窗户 · 待定</span>
+        <button type="button" class="social" data-pending="社交链接待定" aria-label="社交待定" title="待定">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="18" fill="currentColor"/>
+            <path fill="#d7e8fb" d="M20 8c-5 0-7 3.3-7 6.2 0 .4.1.8.2 1.1C10.5 16 9 18.2 9 21.2c0 4.3 2.8 7.3 8.2 7.3h.4v-3.1c-2.9.6-3.5-1.4-3.5-1.4-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.3-.3-4.7-1.2-4.7-5.1 0-1.1.4-2.1 1.1-2.8-.1-.3-.5-1.4.1-2.9 0 0 .9-.3 2.9 1.1.9-.2 1.7-.4 2.6-.4s1.7.1 2.6.4c2-1.4 2.9-1.1 2.9-1.1.6 1.5.2 2.6.1 2.9.7.7 1.1 1.7 1.1 2.8 0 4-2.4 4.8-4.7 5.1.4.3.7 1 .7 2v3.1h.3C28.2 28.5 31 25.5 31 21.2c0-3-1.5-5.2-4.2-5.9.1-.3.2-.7.2-1.1C27 11.3 25 8 20 8z"/>
+          </svg>
         </button>
-
-        <button type="button" class="hotspot lamp" style="left:10%; top:50%; width:12%; height:16%;"
-                data-pending="小灯 · 待定入口" aria-label="床头灯（待定入口）">
-          <span class="hot-label">小灯 · 待定</span>
+        <button type="button" class="social" data-pending="社交链接待定" aria-label="社交待定" title="待定">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="currentColor"/>
+            <circle cx="20" cy="20" r="7" fill="none" stroke="#d7e8fb" stroke-width="2.5"/>
+            <circle cx="20" cy="20" r="2.5" fill="#d7e8fb"/>
+          </svg>
         </button>
-
-        <button type="button" class="hotspot desk" style="left:70%; top:48%; width:22%; height:26%;"
-                data-pending="小桌子 / 打印机 · 待定入口" aria-label="桌子和打印机（待定入口）">
-          <span class="hot-label">桌子 · 待定</span>
-        </button>
-
-        <button type="button" class="hotspot notes" style="left:40%; top:18%; width:13%; height:16%;"
-                data-pending="墙上便签 · 待定入口" aria-label="墙上便签（待定入口）">
-          <span class="hot-label">便签 · 待定</span>
-        </button>
-
-        <div class="room-caption" aria-hidden="true">hover / click around the room</div>
       </div>
+    </div>
+  </main>
 
-      <div class="hero-copy">
-        <p class="hello">Hi，这里是 Jilly 的房间</p>
-        <h1 class="pixel-title">WELCOME<br />TO MY<br />ROOM</h1>
-        <p class="hint">把鼠标移到房间里点点看～<br />墙上海报会打开 <b>Jilly宇宙</b>（生活部分）。</p>
-        <ul class="legend">
-          <li><span class="dot poster"></span>海报 → Jilly宇宙</li>
-          <li><span class="dot me"></span>床上的我 → 个人介绍</li>
-          <li><span class="dot pending"></span>其他家具 → 待定入口</li>
-        </ul>
-      </div>
-    </section>
-
-    <p class="note-foot">床上的 Jilly 是像素占位形象（本地没找到本人照片），竹志基于现有白猫素材。等本人形象来了再换。</p>
-  </div>
-
-  <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+  <div class="toast" id="toast" hidden></div>
   <script src="room.js"></script>
 </body>
 </html>
