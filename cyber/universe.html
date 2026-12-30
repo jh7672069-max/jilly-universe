@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jilly宇宙 · COSMOS DECK · 我的宇宙</title>
+  <link rel="stylesheet" href="style.css">
+  <script>try{if(sessionStorage.getItem("cosmos-deck-booted")==="1")document.documentElement.classList.add("booted");}catch(e){}</script>
+</head>
+<body>
+
+  <div class="boot-overlay" id="boot-overlay" role="dialog" aria-label="开机">
+    <div class="boot-logo">COSMOS DECK</div>
+    <div class="boot-bar" aria-hidden="true"><i></i></div>
+    <button type="button" class="boot-skip" id="boot-skip">跳过</button>
+  </div>
+
+  
+  <div class="console" id="cosmos-deck">
+    <div class="console-top">
+      <div class="console-leds" aria-hidden="true"><span class="led-power"></span><span class="led-net"></span><span></span></div>
+      <div class="console-brand">COSMOS DECK</div>
+      <div class="console-model">JILLY-01</div>
+    </div>
+    <div class="console-screen">
+      <div class="screen-inner">
+
+<div class="wrap">
+    <header class="top">
+      <a href="index.html" aria-label="Jilly宇宙首页"><img class="logo" src="assets/logo.png" alt="" width="492" height="420"></a>
+      <span class="brand">Jilly宇宙</span>
+      <nav class="nav" aria-label="栏目">
+        <a href="index.html" id="nav-archive">演唱会档案</a>
+        <a href="universe.html" aria-current="page" id="nav-universe">我的宇宙</a>
+      </nav>
+    </header>
+
+    <section class="universe">
+      <div class="planet-shell" id="planet-mount" aria-label="可拖动旋转的卡通小星球">
+        <div class="labels" id="labels"></div>
+        <div class="planet-tip" id="planet-tip">按住拖动星球旋转 · 点城市名进入城市页</div>
+      </div>
+
+      <aside class="card welcome">
+        <p class="small">来自小星球的邀请</p>
+        <h2>我的宇宙</h2>
+        <p id="u-desc"></p>
+        <div class="rows">
+          <div><span>场次</span><b id="u-shows">—</b></div>
+          <div><span>城市</span><b id="u-cities">—</b></div>
+          <div><span>巡演</span><b id="u-tours">—</b></div>
+        </div>
+        <p class="small" id="u-note">点城市名或右边列表，进入城市页</p>
+        <a class="btn primary" href="index.html" id="u-back">回到演唱会档案</a>
+      </aside>
+
+      <aside class="card list">
+        <h3>巡演城市 <span id="city-count"></span></h3>
+        <div class="city-list" id="city-list"></div>
+        <div class="top-pending" id="top-pending">
+          <b>TOP 登陆少年组合</b>
+          <span>待补</span>
+          <small>和黄子弘凡在同一颗星球。城市还没补，这里不预填城市。</small>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="foot">
+      <span>Jilly宇宙 · 同一颗星球 · 拖动旋转，点城市进入城市页 · <a href="credits.html">来源与许可</a></span>
+      <a href="index.html" id="foot-archive">← 翻档案书</a>
+    </footer>
+  </div>
+
+      </div>
+    </div>
+    <div class="console-controls">
+      <div class="console-speaker" aria-hidden="true"></div>
+      <div class="console-facebtns" role="navigation" aria-label="游戏机快捷键">
+        <a class="cbtn" data-slot="archive" href="index.html"><span class="pad">A</span><span class="lab">档案</span></a>
+        <a class="cbtn" data-slot="universe" href="universe.html"><span class="pad">B</span><span class="lab">宇宙</span></a>
+        <a class="cbtn" data-slot="tape" href="index.html#tape-deck"><span class="pad">◆</span><span class="lab">磁带</span></a>
+        <a class="cbtn" data-slot="credits" href="credits.html"><span class="pad">C</span><span class="lab">来源</span></a>
+      </div>
+      <div class="console-grip" aria-hidden="true"></div>
+    </div>
+  </div>
+
+<script src="lib/three.min.js"></script>
+  <script src="data.js"></script>
+  <script src="planet.js"></script>
+  <script src="console.js"></script>
+</body>
+</html>

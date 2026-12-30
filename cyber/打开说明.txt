@@ -1,0 +1,12 @@
+Jilly宇宙 · COSMOS DECK（赛博朋克游戏机版）
+
+本地打开：
+1. 在本目录启动静态服务，例如：python3 -m http.server 8765
+2. 浏览器打开 http://127.0.0.1:8765/
+
+之后会上线到 GitHub Pages 子目录 cyber/：
+https://jh7672069-max.github.io/jilly-universe/cyber/
+
+资源路径全部为相对路径，可直接放在子目录下使用。
+
+本目录是独立副本，不会改动 jilly-homepage-v5 奶油黄蓝版。

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jilly宇宙 · COSMOS DECK · 演唱会档案</title>
+  <link rel="stylesheet" href="lib/stPageFlip.css">
+  <link rel="stylesheet" href="style.css">
+  <script>try{if(sessionStorage.getItem("cosmos-deck-booted")==="1")document.documentElement.classList.add("booted");}catch(e){}</script>
+</head>
+<body>
+
+  <div class="boot-overlay" id="boot-overlay" role="dialog" aria-label="开机">
+    <div class="boot-logo">COSMOS DECK</div>
+    <div class="boot-bar" aria-hidden="true"><i></i></div>
+    <button type="button" class="boot-skip" id="boot-skip">跳过</button>
+  </div>
+
+  
+  <div class="console" id="cosmos-deck">
+    <div class="console-top">
+      <div class="console-leds" aria-hidden="true"><span class="led-power"></span><span class="led-net"></span><span></span></div>
+      <div class="console-brand">COSMOS DECK</div>
+      <div class="console-model">JILLY-01</div>
+    </div>
+    <div class="console-screen">
+      <div class="screen-inner">
+
+<div class="wrap">
+    <header class="top">
+      <a href="index.html" aria-label="Jilly宇宙首页"><img class="logo" src="assets/logo.png" alt="" width="492" height="420"></a>
+      <span class="brand">Jilly宇宙</span>
+      <nav class="nav" aria-label="栏目">
+        <a href="index.html" aria-current="page" id="nav-archive">演唱会档案</a>
+        <a href="universe.html" id="nav-universe">我的宇宙</a>
+      </nav>
+    </header>
+
+    <section class="head">
+      <p class="kicker">JILLY UNIVERSE · LIVE ARCHIVE</p>
+      <h1>演唱会档案</h1>
+      <p class="sub" id="head-sub"></p>
+      <div class="chips" id="head-chips"></div>
+    </section>
+
+    <div id="artist-content">
+      <section class="stage" aria-label="可翻页的演唱会档案书">
+        <div class="book-shell is-cover" id="book-shell">
+          <div class="book-board" aria-hidden="true"></div>
+          <div id="book"></div>
+        </div>
+      </section>
+
+      <div class="controls">
+        <button type="button" class="btn" id="book-prev">上一页</button>
+        <span class="progress" id="book-progress">封面</span>
+        <button type="button" class="btn primary" id="book-next">翻开书</button>
+      </div>
+      <div class="bar" aria-hidden="true"><i id="book-bar" style="width:0%"></i></div>
+      <p class="hint">拖页角或左右滑翻页 · 点目录可跳场 · 有纸页翻动质感（StPageFlip）</p>
+
+      <section class="tape-deck" id="tape-deck" aria-label="3D 磁带收音机与磁带柜">
+        <div class="radio-stage-card" id="radio-stage-card">
+          <div class="radio-3d-mount" id="radio-3d-mount" aria-label="3D 立体磁带收音机，可轻微拖动观赏或直接点击机身机械按键"></div>
+          <div class="radio-mech-bar" role="group" aria-label="收音机实体机械按键">
+            <button type="button" class="mech-key" id="btn-prev" data-key="prev" title="上一首" aria-label="上一首">
+              <span class="mk-icon">⏮</span><span class="mk-txt">上一首</span>
+            </button>
+            <button type="button" class="mech-key key-play" id="btn-play" data-key="play" title="播放" aria-label="播放">
+              <span class="mk-icon">▶</span><span class="mk-txt">播放</span>
+            </button>
+            <button type="button" class="mech-key key-pause" id="btn-pause" data-key="pause" title="暂停" aria-label="暂停">
+              <span class="mk-icon">⏸</span><span class="mk-txt">暂停</span>
+            </button>
+            <button type="button" class="mech-key" id="btn-next" data-key="next" title="下一首" aria-label="下一首">
+              <span class="mk-icon">⏭</span><span class="mk-txt">下一首</span>
+            </button>
+            <button type="button" class="mech-key key-eject" id="btn-eject" data-key="eject" title="开仓 / 磁带柜" aria-label="打开磁带柜">
+              <span class="mk-icon">⏏</span><span class="mk-txt">磁带柜</span>
+            </button>
+          </div>
+        </div>
+
+        <button type="button" class="cabinet-door-card" id="open-cabinet" aria-label="打开 3D 立体磁带柜，选择黄子弘凡巡演磁带">
+          <div class="cabinet-mini-wood rack3d" aria-hidden="true">
+            <span class="rack-count">26 TAPES</span>
+              <span class="cas3d c-pink"><span class="spine"><b>01</b><i></i></span><span class="face"><span class="lbl"><small>SIDE A · #01</small>除了快乐禁止入内</span><span class="win"></span></span></span>
+              <span class="cas3d c-lav"><span class="spine"><b>02</b><i></i></span><span class="face"><span class="lbl"><small>SIDE A · #02</small>Miracle</span><span class="win"></span></span></span>
+              <span class="cas3d c-cyan"><span class="spine"><b>03</b><i></i></span><span class="face"><span class="lbl"><small>SIDE A · #03</small>与世界和解</span><span class="win"></span></span></span>
+              <span class="cas3d c-mint front"><span class="spine"><b>04</b><i></i></span><span class="face"><span class="lbl"><small>SIDE A · #04</small>DO U</span><span class="win"></span></span></span>
+            <span class="rack-shelf"></span>
+          </div>
+          <span class="cabinet-door-cta">打开磁带柜 · 26 盘</span>
+          <span class="cabinet-door-sub">「除了快乐禁止入内」巡演磁带</span>
+        </button>
+      </section>
+
+      <div class="tape-cabinet" id="tape-cabinet" hidden aria-hidden="true" role="dialog" aria-label="立体磁带柜">
+        <div class="cabinet-panel">
+          <div class="cabinet-head">
+            <div>
+              <p class="kicker">CASSETTE CABINET · 26 TAPES</p>
+              <h2>巡演磁带柜</h2>
+              <p class="sub">点选任意一盘立体磁带，自动开仓放入收音机</p>
+            </div>
+            <button type="button" class="btn" id="close-cabinet">合上柜门</button>
+          </div>
+          <div class="cabinet-wood-frame">
+            <div class="tape-rack" id="tape-list"></div>
+          </div>
+          <p class="tape-source" id="tape-source"></p>
+        </div>
+      </div>
+
+      <section class="shows" id="shows" aria-label="每一场">
+        <div class="shows-head">
+          <p class="kicker">EVERY SHOW</p>
+          <h2>每一场</h2>
+          <p class="sub" id="shows-sub"></p>
+          <div class="show-jump" id="show-jump"></div>
+        </div>
+        <div id="show-list"></div>
+      </section>
+    </div>
+
+    <footer class="foot">
+      <span>Jilly宇宙 · 公开巡演行程样板，黄子弘凡和 TOP 登陆少年组合在同一本册子里 · <a href="credits.html">来源与许可</a></span>
+      <a href="universe.html" id="foot-universe">去我的宇宙 →</a>
+    </footer>
+  </div>
+
+      </div>
+    </div>
+    <div class="console-controls">
+      <div class="console-speaker" aria-hidden="true"></div>
+      <div class="console-facebtns" role="navigation" aria-label="游戏机快捷键">
+        <a class="cbtn" data-slot="archive" href="index.html"><span class="pad">A</span><span class="lab">档案</span></a>
+        <a class="cbtn" data-slot="universe" href="universe.html"><span class="pad">B</span><span class="lab">宇宙</span></a>
+        <a class="cbtn" data-slot="tape" href="index.html#tape-deck"><span class="pad">◆</span><span class="lab">磁带</span></a>
+        <a class="cbtn" data-slot="credits" href="credits.html"><span class="pad">C</span><span class="lab">来源</span></a>
+      </div>
+      <div class="console-grip" aria-hidden="true"></div>
+    </div>
+  </div>
+
+<script src="lib/three.min.js"></script>
+  <script src="lib/page-flip.browser.js"></script>
+  <script src="data.js"></script>
+  <script src="book.js"></script>
+  <script src="archive.js"></script>
+  <script src="tape.js"></script>
+  <script src="console.js"></script>
+</body>
+</html>

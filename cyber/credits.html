@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jilly宇宙 · COSMOS DECK · 来源与许可</title>
+  <link rel="stylesheet" href="style.css">
+  <script>try{if(sessionStorage.getItem("cosmos-deck-booted")==="1")document.documentElement.classList.add("booted");}catch(e){}</script>
+</head>
+<body>
+
+  <div class="boot-overlay" id="boot-overlay" role="dialog" aria-label="开机">
+    <div class="boot-logo">COSMOS DECK</div>
+    <div class="boot-bar" aria-hidden="true"><i></i></div>
+    <button type="button" class="boot-skip" id="boot-skip">跳过</button>
+  </div>
+
+  
+  <div class="console" id="cosmos-deck">
+    <div class="console-top">
+      <div class="console-leds" aria-hidden="true"><span class="led-power"></span><span class="led-net"></span><span></span></div>
+      <div class="console-brand">COSMOS DECK</div>
+      <div class="console-model">JILLY-01</div>
+    </div>
+    <div class="console-screen">
+      <div class="screen-inner">
+
+<div class="wrap">
+    <header class="top">
+      <a href="index.html" aria-label="Jilly宇宙首页"><img class="logo" src="assets/logo.png" alt="" width="492" height="420"></a>
+      <span class="brand">Jilly宇宙</span>
+      <nav class="nav" aria-label="栏目">
+        <a href="index.html" id="nav-archive">演唱会档案</a>
+        <a href="universe.html" id="nav-universe">我的宇宙</a>
+      </nav>
+    </header>
+    <section class="head">
+      <p class="kicker">CREDITS</p>
+      <h1>来源与许可</h1>
+      <p class="sub">场馆图、翻页库和歌单来源都写在这里。没有列出来的场馆，页面上显示「场馆图待补」。</p>
+    </section>
+
+    <section class="credits">
+      <article class="credit-card">
+        <div>
+          <h2>翻页效果 · StPageFlip</h2>
+          <p>档案书的拖拽翻页用了开源库 StPageFlip（npm: page-flip）。</p>
+          <p>仓库：<a href="https://github.com/Nodlik/StPageFlip" target="_blank" rel="noopener noreferrer">https://github.com/Nodlik/StPageFlip</a></p>
+          <p>许可：MIT License（作者 Nodlik）· 全文见站点内 <a href="lib/PAGEFLIP_LICENSE.txt">lib/PAGEFLIP_LICENSE.txt</a></p>
+        </div>
+      </article>
+      <article class="credit-card">
+        <div>
+          <h2>3D 立体磁带机、磁带与磁带柜 · Three.js</h2>
+          <p>首页的 3D 立体收音机/磁带机、可旋转双卷轴卡带与可开合磁带仓，以及宇宙页 3D 小星球、城市页 3D 场馆示意，均使用开源 3D 引擎 Three.js 在本地程序化构建，不依赖外部 CDN。</p>
+          <p>仓库：<a href="https://github.com/mrdoob/three.js" target="_blank" rel="noopener noreferrer">https://github.com/mrdoob/three.js</a></p>
+          <p>许可：MIT License（Three.js Authors）· 全文见站点内 <a href="lib/THREE_LICENSE.txt">lib/THREE_LICENSE.txt</a></p>
+          <p>便携磁带机机身与双喇叭格栅比例参考：Innerscene 3D Parts Library · Boombox（CC0 Public Domain，<a href="https://www.innerscene.com/tools/library/3d-parts/boombox-e5bca8cf" target="_blank" rel="noopener noreferrer">innerscene.com</a>），因原 GLB 体积约 9.9 MB 且为单体网格，本站未直接引入原文件，改为轻量 Three.js 分件建模以支持仓门开合、机械按键下压、双卷轴转动与 26 首巡演歌名动态贴纸。</p>
+        </div>
+      </article>
+      <article class="credit-card">
+        <div>
+          <h2>视觉参考（未使用其代码）</h2>
+          <p>本赛博朋克游戏机版（COSMOS DECK）在外壳布局与霓虹氛围上参考了以下开源项目的公开演示，均为结构与氛围借鉴，未复制其代码、图片或商标：</p>
+          <p>· Snokke / game-boy-challenge（MIT）· <a href="https://github.com/Snokke/game-boy-challenge" target="_blank" rel="noopener noreferrer">GitHub</a> · 演示 <a href="https://gameboy.andriibabintsev.com/" target="_blank" rel="noopener noreferrer">gameboy.andriibabintsev.com</a> — 立体掌机外壳与按键层次</p>
+          <p>· alramalho / gameboy-website · <a href="https://github.com/alramalho/gameboy-website" target="_blank" rel="noopener noreferrer">GitHub</a> · 演示 <a href="https://alexramalho-website.vercel.app" target="_blank" rel="noopener noreferrer">alexramalho-website.vercel.app</a> — 整机界面布局</p>
+          <p>· hirbodprime / the-dive · <a href="https://github.com/hirbodprime/the-dive" target="_blank" rel="noopener noreferrer">GitHub</a> · 演示 <a href="https://hirbodaflaki.com" target="_blank" rel="noopener noreferrer">hirbodaflaki.com</a> — 深空霓虹氛围</p>
+          <p>· abhay-byte / threejs_portfolio · <a href="https://github.com/abhay-byte/threejs_portfolio" target="_blank" rel="noopener noreferrer">GitHub</a> · 演示 <a href="https://abhay-byte.web.app/" target="_blank" rel="noopener noreferrer">abhay-byte.web.app</a> — 卡通行星气质</p>
+          <p>外壳为原创 COSMOS DECK / JILLY-01 造型，不含任天堂外形、商标或 Game Boy / GBA 字样。</p>
+        </div>
+      </article>
+      <article class="credit-card">
+        <div>
+          <h2>巡演歌单</h2>
+          <p>黄子弘凡「除了快乐禁止入内」基本曲目，按公开资料列出，用于磁带柜交互；站内不托管、不播放未授权音频。</p>
+          <p>来源：<a href="https://baike.baidu.com/item/%E9%BB%84%E5%AD%90%E5%BC%98%E5%87%A1%E2%80%9C%E9%99%A4%E4%BA%86%E5%BF%AB%E4%B9%90%E7%A6%81%E6%AD%A2%E5%85%A5%E5%86%85%E2%80%9D%E4%B8%AD%E5%9B%BD%E5%B7%A1%E5%9B%9E%E6%BC%94%E5%94%B1%E4%BC%9A" target="_blank" rel="noopener noreferrer">百度百科 · 演唱曲目 · 基本曲目</a></p>
+          <p>对照：<a href="https://music.apple.com/cn/playlist/%E6%BC%94%E5%87%BA%E6%9B%B2%E7%9B%AE%E5%8D%95-%E9%BB%84%E5%AD%90%E5%BC%98%E5%87%A1-%E9%99%A4%E4%BA%86%E5%BF%AB%E4%B9%90%E7%A6%81%E6%AD%A2%E5%85%A5%E5%86%85-%E5%B7%A1%E6%BC%94/pl.8bb99e59ed9a4f28a399ce31ffcb50a2" target="_blank" rel="noopener noreferrer">Apple Music · 演出曲目单</a></p>
+        </div>
+      </article>
+    </section>
+
+    <section class="credits" id="credits"></section>
+    <footer class="foot">
+      <span>Jilly宇宙 · 场馆图不是本人到场照片</span>
+      <a href="universe.html">← 回到我的宇宙</a>
+    </footer>
+  </div>
+
+      </div>
+    </div>
+    <div class="console-controls">
+      <div class="console-speaker" aria-hidden="true"></div>
+      <div class="console-facebtns" role="navigation" aria-label="游戏机快捷键">
+        <a class="cbtn" data-slot="archive" href="index.html"><span class="pad">A</span><span class="lab">档案</span></a>
+        <a class="cbtn" data-slot="universe" href="universe.html"><span class="pad">B</span><span class="lab">宇宙</span></a>
+        <a class="cbtn" data-slot="tape" href="index.html#tape-deck"><span class="pad">◆</span><span class="lab">磁带</span></a>
+        <a class="cbtn" data-slot="credits" href="credits.html"><span class="pad">C</span><span class="lab">来源</span></a>
+      </div>
+      <div class="console-grip" aria-hidden="true"></div>
+    </div>
+  </div>
+
+<script src="data.js"></script>
+  <script>
+    (function () {
+      const esc = window.JILLY.esc;
+      const imgs = window.JILLY_VENUE_IMAGES || {};
+      const box = document.getElementById("credits");
+      box.innerHTML = Object.keys(imgs).map(function (key) {
+        const img = imgs[key];
+        return '<article class="credit-card">' +
+          '<img src="' + esc(img.src) + '" alt="' + esc(img.caption || key) + '">' +
+          '<div>' +
+            '<h2>' + esc(key.replace("/", " · ")) + '</h2>' +
+            '<p>' + esc(img.caption || "") + '</p>' +
+            '<p>文件：' + esc(img.title || "") + '</p>' +
+            '<p>来源页：<a href="' + esc(img.page) + '" target="_blank" rel="noopener noreferrer">' + esc(img.page) + '</a></p>' +
+            '<p>作者：' + esc(img.author || "") + '</p>' +
+            '<p>许可：' + (img.licenseUrl ? '<a href="' + esc(img.licenseUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(img.license) + '</a>' : esc(img.license || "")) + '</p>' +
+          '</div>' +
+        '</article>';
+      }).join("") +
+      '<article class="credit-card"><div><h2>场馆图待补</h2><p>南京青奥体育公园体育馆、西安奥体中心体育馆、华熙LIVE·鱼洞、深圳大运中心、合肥少荃体育中心、武汉国际博览中心、山西体育中心汾酒体育馆、郑州奥林匹克体育中心体育馆、哈尔滨国际会展体育中心体育馆。这些没有找到能确认是该场馆、并且来源清楚的图，所以只留场馆名和「场馆图待补」。</p></div></article>';
+    })();
+  </script>
+  <script src="console.js"></script>
+</body>
+</html>
